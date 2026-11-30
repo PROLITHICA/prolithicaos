@@ -29,7 +29,7 @@ const PROFILE_TABS: ProfileTab[] = [
 
 interface CalendarSettings {
   import: { connected: boolean; provider: string; last_synced: string | null; error: string; events_cached: number };
-  feed: { url: string; webcal_url: string; google_url: string };
+  feed: { url: string; webcal_url: string; google_url: string; outlook_url: string };
 }
 
 interface SessionRow {
@@ -86,7 +86,9 @@ interface ProfileUser extends User { password_changed_at?: string | null; employ
     .cal-steps a { color: inherit; text-decoration: underline; }
     .cal-form { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: end; margin-top: 8px; }
     .cal-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
-    .cal-actions .btn { text-decoration: none; }
+    .cal-actions .btn { text-decoration: none; display: inline-flex; align-items: center; gap: 8px; }
+    .cal-apps { display: flex; flex-wrap: wrap; gap: 7px; margin: 14px 0 4px; }
+    .cal-apps .tab.active { background: var(--pl-color-111111); color: var(--pl-color-ffffff); border-color: var(--pl-color-111111); }
     .cal-warn { color: var(--ws-danger, #862c1c); }
     .linklike { background: none; border: 0; padding: 0; font: inherit; color: inherit; text-decoration: underline; cursor: pointer; }
     @media (max-width: 640px) {
@@ -314,6 +316,13 @@ export class ProfileComponent {
   readonly calendarBusy = signal(false);
   readonly calendarUrl = signal('');
   readonly feedCopied = signal(false);
+  /** Which app's steps to show for connecting a calendar. */
+  readonly calendarApp = signal<'google' | 'apple' | 'outlook'>('google');
+  readonly calendarPlaceholder = computed(() => ({
+    google: 'https://calendar.google.com/calendar/ical/…/basic.ics',
+    apple: 'webcal://p…-caldav.icloud.com/published/2/…',
+    outlook: 'https://outlook.office365.com/owa/calendar/…/calendar.ics',
+  })[this.calendarApp()]);
   private calendarLoaded = false;
 
   private loadCalendar(force = false): void {

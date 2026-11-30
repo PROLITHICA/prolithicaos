@@ -186,3 +186,47 @@ class FeedTests(TestCase):
         feed = self.client.get("/api/calendar/").data["feed"]
         self.assertTrue(feed["webcal_url"].startswith("webcal://"))
         self.assertIn("calendar.google.com/calendar/render?cid=webcal", feed["google_url"])
+        self.assertIn("outlook.live.com/calendar/0/addfromweb?url=http", feed["outlook_url"])
+
+
+class FetchSafetyTests(TestCase):
+    """iCloud: compressed bodies and redirects between its servers."""
+
+    class _Response:
+        def __init__(self, body):
+            self.body = body
+
+        def read(self, limit):
+            return self.body[:limit]
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *exc):
+            return False
+
+    def fetch_with(self, body):
+        with mock.patch.object(cal._opener, "open", return_value=self._Response(body)):
+            return cal.fetch_ics("https://p42-caldav.icloud.com/published/2/abc")
+
+    def test_gzip_bodies_are_unpacked(self):
+        import gzip
+        ics = sample_ics(date(2026, 12, 12))
+        self.assertEqual(self.fetch_with(gzip.compress(ics)), ics)
+
+    def test_a_compressed_body_cannot_expand_past_the_limit(self):
+        import gzip
+        bomb = gzip.compress(b"A" * (cal.MAX_BYTES + 10))
+        with self.assertRaises(cal.CalendarError):
+            self.fetch_with(bomb)
+
+    def test_redirects_stay_on_calendar_hosts(self):
+        import urllib.request
+        handler = cal._CheckedRedirects()
+        req = urllib.request.Request("https://p42-caldav.icloud.com/published/2/abc")
+        ok = handler.redirect_request(req, None, 301, "Moved", {}, "https://p07-caldav.icloud.com/published/2/abc")
+        self.assertEqual(ok.full_url, "https://p07-caldav.icloud.com/published/2/abc")
+        for bad in ["https://169.254.169.254/latest/meta-data", "http://p07-caldav.icloud.com/x",
+                    "https://evil.example.com/x.ics"]:
+            with self.assertRaises(cal.CalendarError, msg=bad):
+                handler.redirect_request(req, None, 302, "Found", {}, bad)

@@ -339,6 +339,8 @@ def _calendar_payload(request, connection):
             "url": feed,
             "webcal_url": webcal,
             "google_url": f"https://calendar.google.com/calendar/render?cid={quote(webcal, safe='')}" if feed else "",
+            "outlook_url": (f"https://outlook.live.com/calendar/0/addfromweb?url={quote(feed, safe='')}"
+                            f"&name={quote('Prolithica OS')}") if feed else "",
         },
     }
 
