@@ -3,7 +3,7 @@ services:
     name: prolithica-api
     runtime: python
     rootDir: backend
-    buildCommand: pip install -r requirements.txt && python manage.py collectstatic --noinput && python manage.py migrate --noinput && python manage.py bootstrap_ceo --from-env
+    buildCommand: pip install -r requirements.txt && python manage.py collectstatic --noinput && python manage.py migrate --noinput && python manage.py setup_workspace && python manage.py bootstrap_ceo --from-env
     startCommand: gunicorn prolithica.wsgi:application --bind 0.0.0.0:$PORT --workers 2
     envVars:
       - key: PROLITHICA_SECRET_KEY
@@ -20,8 +20,10 @@ services:
         sync: false   # set manually: https://www.prolithica.com
       - key: PROLITHICA_TRUSTED_ORIGINS
         sync: false   # set manually: https://www.prolithica.com
-      # CEO sign-in setup/recovery. Set both, deploy, sign in, then delete the
-      # password variable (while it is set, every deploy resets the CEO password).
+      # CEO sign-in. With only the email set, each deploy makes sure the CEO exists
+      # and, until they choose a password, prints a one-time set-password link in
+      # the deploy log. Setting PROLITHICA_CEO_PASSWORD too resets the password
+      # instead (remove it afterwards: while set, every deploy resets it).
       - key: PROLITHICA_CEO_EMAIL
         sync: false
       - key: PROLITHICA_CEO_PASSWORD
