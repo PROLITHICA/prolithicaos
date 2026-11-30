@@ -505,3 +505,5 @@ body .brand-wrap img,.login-page header img{filter:none;mix-blend-mode:normal}bo
 :root[data-theme="dark"] img[src*=".jpeg"]{filter:brightness(.86) contrast(1.06)}
 /* The sign-in artwork is drawn light-on-black: in dark mode show it as-is. */
 :root[data-theme="dark"] img.login-art{filter:none;mix-blend-mode:screen;opacity:.55}
+/* Give the blend a backdrop: an animated ancestor isolates it from the page. */
+:root[data-theme="dark"] .login-story{background:var(--ws-ground)}
