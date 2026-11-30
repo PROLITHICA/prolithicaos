@@ -51,11 +51,11 @@ def normalise_url(raw):
         raise CalendarError("Paste the full calendar address, starting with https:// or webcal://.")
     if parts.username or parts.password or (parts.port not in (None, 443)):
         raise CalendarError("That address is not a calendar subscription link.")
-    if not any(host == allowed or host.endswith("." + allowed) for allowed in ALLOWED_HOSTS):
+    if not _allowed_host(host):
         raise CalendarError(
-            "Use your calendar's secret iCal address from Google Calendar, Outlook or iCloud. "
-            "In Google Calendar: Settings → your calendar → Integrate calendar → "
-            "Secret address in iCal format."
+            "Use your calendar's private iCal link from Google Calendar, Apple (iCloud) or Outlook. "
+            "Google: Settings → your calendar → Integrate calendar → Secret address in iCal format. "
+            "Apple: Calendar → right-click the calendar → Share Calendar → Public Calendar → copy the link."
         )
     return urlunsplit(("https", host, parts.path, parts.query, ""))
 
@@ -73,12 +73,35 @@ def provider_label(url):
 
 # ── import ─────────────────────────────────────────────────────────────────
 
+def _allowed_host(host):
+    host = (host or "").lower()
+    return any(host == allowed or host.endswith("." + allowed) for allowed in ALLOWED_HOSTS)
+
+
+class _CheckedRedirects(urllib.request.HTTPRedirectHandler):
+    """Follow redirects only to https addresses on the allowed calendar hosts.
+
+    iCloud sends a shared calendar's link on to whichever server holds it; every
+    hop is checked *before* it is requested, so a link can never be steered to an
+    internal or unknown address.
+    """
+
+    max_redirections = 5
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        parts = urlsplit(newurl)
+        if parts.scheme != "https" or not _allowed_host(parts.hostname):
+            raise CalendarError("The calendar address redirected somewhere unexpected.")
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
+_opener = urllib.request.build_opener(_CheckedRedirects)
+
+
 def fetch_ics(url):
     request = urllib.request.Request(url, headers={"User-Agent": "Prolithica-OS-calendar/1.0"})
     try:
-        with urllib.request.urlopen(request, timeout=TIMEOUT_SECONDS) as response:
-            if urlsplit(response.geturl()).hostname != urlsplit(url).hostname:
-                raise CalendarError("The calendar address redirected somewhere unexpected.")
+        with _opener.open(request, timeout=TIMEOUT_SECONDS) as response:
             body = response.read(MAX_BYTES + 1)
     except CalendarError:
         raise
@@ -91,6 +114,17 @@ def fetch_ics(url):
         raise CalendarError("The calendar could not be reached just now.") from error
     if len(body) > MAX_BYTES:
         raise CalendarError("That calendar is too large to read.")
+    if body[:2] == b"\x1f\x8b":
+        # iCloud sends calendars gzip-compressed even unasked. Unpack with the
+        # same size cap, so a small download cannot expand without limit.
+        import zlib
+        inflater = zlib.decompressobj(16 + zlib.MAX_WBITS)
+        try:
+            body = inflater.decompress(body, MAX_BYTES + 1)
+        except zlib.error as error:
+            raise CalendarError("That address did not return a calendar.") from error
+        if len(body) > MAX_BYTES or inflater.unconsumed_tail:
+            raise CalendarError("That calendar is too large to read.")
     return body
 
 
