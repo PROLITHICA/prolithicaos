@@ -15,6 +15,10 @@ DEBUG = os.environ.get("PROLITHICA_DEBUG", "1") == "1"
 ALLOWED_HOSTS = os.environ.get("PROLITHICA_ALLOWED_HOSTS", "*").split(",")
 
 # Browsers on other devices post from http://<lan-ip>:4200.
+# Render terminates HTTPS in front of the app; trust its header so absolute
+# links (such as calendar feed addresses) are built as https://.
+SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+
 CSRF_TRUSTED_ORIGINS = [
     origin
     for origin in os.environ.get("PROLITHICA_TRUSTED_ORIGINS", "").split(",")

@@ -28,8 +28,9 @@ export class MyDayService {
   readonly approvals = computed(() => this.data()?.approvals ?? []);
   readonly focus = computed(() => this.data()?.focus ?? null);
 
-  readonly doneCount = computed(() => this.schedule().filter((entry) => entry.done).length);
-  readonly total = computed(() => this.schedule().length);
+  /** Progress counts diary entries only: calendar events cannot be ticked here. */
+  readonly doneCount = computed(() => this.schedule().filter((entry) => !entry.readonly && entry.done).length);
+  readonly total = computed(() => this.schedule().filter((entry) => !entry.readonly).length);
   readonly progressPct = computed(() => {
     const total = this.total();
     return total ? Math.round((this.doneCount() / total) * 100) : 0;
@@ -68,6 +69,7 @@ export class MyDayService {
    * pressed and rolls back only if the server refuses.
    */
   toggle(entry: ScheduleEntry): void {
+    if (entry.readonly) return;  // calendar events live in the person's calendar app
     const wanted = !entry.done;
     this.patchEntry(entry.id, { done: wanted, state: wanted ? 'done' : 'scheduled' });
 
@@ -120,8 +122,9 @@ export class MyDayService {
       if (!current) return current;
       const schedule = current.schedule.map((entry) =>
         entry.id === id ? { ...entry, ...patch } : entry);
-      const done = schedule.filter((entry) => entry.done).length;
-      return { ...current, schedule, schedule_done: done, schedule_total: schedule.length };
+      const diary = schedule.filter((entry) => !entry.readonly);
+      const done = diary.filter((entry) => entry.done).length;
+      return { ...current, schedule, schedule_done: done, schedule_total: diary.length };
     });
   }
 

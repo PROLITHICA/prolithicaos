@@ -71,6 +71,7 @@ export class MyDayComponent {
   }
 
   toggle(entry: ScheduleEntry): void {
+    if (entry.readonly) return;
     this.day.toggle(entry);
   }
 

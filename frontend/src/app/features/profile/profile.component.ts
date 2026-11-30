@@ -1,6 +1,6 @@
 import { ThemeColorPipe } from '../../shared/ui/theme-color.pipe';
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
-import { forkJoin } from 'rxjs';
+import { Observable, forkJoin } from 'rxjs';
 import { RouterLink } from '@angular/router';
 
 import { ApiService } from '../../core/api.service';
@@ -12,7 +12,7 @@ import { FieldComponent } from '../../shared/ui/field/field.component';
 import { SkeletonComponent } from '../../shared/ui/skeleton/skeleton.component';
 
 export type ProfileTabKey =
-  | 'account' | 'password' | 'security' | 'notifications' | 'permissions' | 'delegation';
+  | 'account' | 'password' | 'security' | 'notifications' | 'calendar' | 'permissions' | 'delegation';
 
 interface ProfileTab { k: ProfileTabKey; label: string; note: string; }
 
@@ -22,9 +22,15 @@ const PROFILE_TABS: ProfileTab[] = [
   { k: 'password', label: 'Password', note: 'Set a new password or send yourself a reset link' },
   { k: 'security', label: 'Security & sessions', note: 'Multi-factor authentication and signed-in devices' },
   { k: 'notifications', label: 'Notifications', note: 'What reaches you, and how' },
+  { k: 'calendar', label: 'Calendar', note: 'Show your own calendar in your day, and your schedule in your calendar app' },
   { k: 'permissions', label: 'My permissions', note: 'What your department can see and do' },
   { k: 'delegation', label: 'Delegation', note: 'Hand over approvals while you are away' },
 ];
+
+interface CalendarSettings {
+  import: { connected: boolean; provider: string; last_synced: string | null; error: string; events_cached: number };
+  feed: { url: string; webcal_url: string; google_url: string };
+}
 
 interface SessionRow {
   id: string;
@@ -72,6 +78,21 @@ interface ProfileUser extends User { password_changed_at?: string | null; employ
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './profile.component.html',
   styles: [`
+    .cal-block { padding: 6px 0 22px; }
+    .cal-block + .cal-block { border-top: 1px dotted var(--pl-color-c4c4c4); padding-top: 22px; }
+    .cal-status { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 14px; align-items: center;
+      margin: 14px 0 4px; padding: 14px 16px; border: 1px solid var(--pl-color-e6e6e6); border-radius: 14px; }
+    .cal-steps { margin: 14px 0 6px; padding-left: 20px; font-size: 13px; line-height: 1.7; color: var(--pl-color-3d3d3d); }
+    .cal-steps a { color: inherit; text-decoration: underline; }
+    .cal-form { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: end; margin-top: 8px; }
+    .cal-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+    .cal-actions .btn { text-decoration: none; }
+    .cal-warn { color: var(--ws-danger, #862c1c); }
+    .linklike { background: none; border: 0; padding: 0; font: inherit; color: inherit; text-decoration: underline; cursor: pointer; }
+    @media (max-width: 640px) {
+      .cal-status { grid-template-columns: 1fr; }
+      .cal-form { grid-template-columns: 1fr; }
+    }
     .panel {
       border: 0; background: var(--pl-pane);
       border-radius: var(--pl-radius-card); box-shadow: var(--pl-lift-1);
@@ -281,8 +302,78 @@ export class ProfileComponent {
     this.tab.set(key);
     if (key === 'security') this.loadSessions();
     if (key === 'notifications') this.loadPreferences();
+    if (key === 'calendar') this.loadCalendar();
     if (key === 'permissions') this.loadDirector();
     if (key === 'delegation') this.loadDelegation();
+  }
+
+  // ── Calendar ─────────────────────────────────────────────────────────
+  readonly calendar = signal<CalendarSettings | null>(null);
+  readonly calendarLoading = signal(false);
+  readonly calendarError = signal('');
+  readonly calendarBusy = signal(false);
+  readonly calendarUrl = signal('');
+  readonly feedCopied = signal(false);
+  private calendarLoaded = false;
+
+  private loadCalendar(force = false): void {
+    if (this.calendarLoaded && !force) return;
+    this.calendarLoaded = true;
+    this.calendarLoading.set(true);
+    this.api.get<CalendarSettings>('/calendar/').subscribe({
+      next: (data) => { this.calendar.set(data); this.calendarLoading.set(false); },
+      error: () => { this.calendarLoading.set(false); this.calendarError.set('Calendar settings could not be loaded.'); },
+    });
+  }
+
+  private calendarCall(request: Observable<CalendarSettings & { toast?: string }>, after?: () => void): void {
+    if (this.calendarBusy()) return;
+    this.calendarBusy.set(true);
+    this.calendarError.set('');
+    request.subscribe({
+      next: (data) => {
+        this.calendarBusy.set(false);
+        this.calendar.set(data);
+        if (data.toast) this.toast.show(data.toast);
+        after?.();
+      },
+      error: (e: { error?: { import_url?: string[]; detail?: string } }) => {
+        this.calendarBusy.set(false);
+        this.calendarError.set(e.error?.import_url?.[0] ?? e.error?.detail ?? 'That did not work. Try again.');
+      },
+    });
+  }
+
+  connectCalendar(): void {
+    const url = this.calendarUrl().trim();
+    if (!url) { this.calendarError.set('Paste your calendar’s secret address first.'); return; }
+    this.calendarCall(this.api.put('/calendar/', { import_url: url }), () => this.calendarUrl.set(''));
+  }
+
+  disconnectCalendar(): void {
+    if (!confirm('Stop showing this calendar in your day?')) return;
+    this.calendarCall(this.api.delete('/calendar/'));
+  }
+
+  rotateFeed(): void {
+    if (!confirm('Create a new feed address? Calendar apps subscribed to the old one will stop updating until you subscribe again.')) return;
+    this.calendarCall(this.api.post('/calendar/', { action: 'rotate_feed' }));
+  }
+
+  copyFeed(): void {
+    const url = this.calendar()?.feed.url;
+    if (!url) return;
+    navigator.clipboard?.writeText(url).then(() => {
+      this.feedCopied.set(true);
+      setTimeout(() => this.feedCopied.set(false), 2500);
+    }, () => {});
+  }
+
+  syncedLabel(iso: string | null): string {
+    if (!iso) return 'not read yet';
+    const minutes = Math.max(0, Math.round((Date.now() - new Date(iso).getTime()) / 60000));
+    return minutes < 1 ? 'just now' : minutes === 1 ? '1 minute ago' : minutes < 60 ? `${minutes} minutes ago`
+      : new Date(iso).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
   }
 
   private loadSessions(force = false): void {
@@ -358,6 +449,7 @@ export class ProfileComponent {
       case 'security': this.sessionsLoaded = false; this.loadSessions(); break;
       case 'notifications': this.prefsLoaded = false; this.loadPreferences(); break;
       case 'delegation': this.delegLoaded = false; this.loadDelegation(); break;
+      case 'calendar': this.calendarError.set(''); this.loadCalendar(true); break;
       default: this.load();
     }
   }

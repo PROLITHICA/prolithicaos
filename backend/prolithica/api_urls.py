@@ -4,6 +4,7 @@ from rest_framework.routers import DefaultRouter
 
 from apps.accounts import onboarding
 from apps.accounts import views as account_views
+from apps.secretariat import views as secretariat_views
 
 router = DefaultRouter()
 
@@ -18,6 +19,8 @@ router.register("access-requests", onboarding.AccessRequestViewSet, basename="ac
 
 urlpatterns = [
     path("workspace/", include("apps.workforce.urls")),
+    path("calendar/", secretariat_views.CalendarSettingsView.as_view(), name="calendar"),
+    path("calendar/feed/<str:token>.ics", secretariat_views.CalendarFeedView.as_view(), name="calendar-feed"),
     path("auth/", include("apps.accounts.urls")),
     path("profile/", account_views.ProfileView.as_view(), name="profile"),
     path("", include("apps.core.urls")),
