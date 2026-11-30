@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en" data-critters-container>
+<head>
+  <meta charset="utf-8">
+  <title>Prolithica OS</title>
+  <script>
+    if (/^\/PROLITHICAOS(?:\/|$)/.test(location.pathname)) {
+      location.replace('/prolithicaos' + location.pathname.slice('/PROLITHICAOS'.length) + location.search + location.hash);
+    }
+  </script>
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f2f2f5" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0e0e10" media="(prefers-color-scheme: dark)">
+  <script>
+    /* Apply the saved or device theme before the app boots, so there is no flash. */
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('prolithica.theme') || localStorage.getItem('pl.theme') || localStorage.getItem('prolithica-theme'); } catch (e) {}
+      if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.dataset.theme = t;
+    })();
+  </script>
+  <base href="/prolithicaos/">
+  <script src="deployment-config.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/svg+xml" href="assets/brand/prolithica-panther-icon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<style>@font-face{font-family:Space Grotesk;src:url("./media/space-grotesk-400-UDWAF3W4.ttf") format("truetype");font-weight:400;font-display:swap}@font-face{font-family:Space Grotesk;src:url("./media/space-grotesk-500-IESOGMEY.ttf") format("truetype");font-weight:500 700;font-display:swap}@font-face{font-family:Anurati;font-display:swap;src:url(https://db.onlinewebfonts.com/t/a0ad88db9143083e90b4dd56f9048334.woff2) format("woff2"),url(https://db.onlinewebfonts.com/t/a0ad88db9143083e90b4dd56f9048334.woff) format("woff"),url(https://db.onlinewebfonts.com/t/a0ad88db9143083e90b4dd56f9048334.ttf) format("truetype")}:root{--pl-bg:var(--pl-color-ffffff);--pl-ink:var(--pl-color-111111);--pl-mid:var(--pl-color-3d3d3d);--pl-muted:var(--pl-color-6b6b6b);--pl-muted-2:var(--pl-color-8a8a8a);--pl-muted-3:var(--pl-color-9a9a9a);--pl-hairline:var(--pl-color-c4c4c4);--pl-hairline-soft:var(--pl-color-dcdcdc);--pl-hairline-softer:var(--pl-color-e0e0e0);--pl-border-input:var(--pl-color-b5b5b5);--pl-surface:var(--pl-color-fafafa);--pl-ground:var(--pl-color-f2f1ef);--pl-pane:var(--pl-color-ffffff);--pl-pane-sunken:var(--pl-color-f7f6f4);--pl-lift-1:0 1px 2px rgba(17, 17, 17, .04), 0 4px 12px rgba(17, 17, 17, .05);--pl-lift-2:0 1px 2px rgba(17, 17, 17, .05), 0 8px 24px rgba(17, 17, 17, .07);--pl-lift-3:0 2px 6px rgba(17, 17, 17, .07), 0 24px 60px rgba(17, 17, 17, .14);--pl-rule:rgba(17, 17, 17, .07);--pl-rule-strong:rgba(17, 17, 17, .11);--pl-pane-pad:22px;--pl-pane-gap:16px;--pl-radius-card:16px;--pl-radius-pill:999px;--pl-sidebar:252px;--pl-font:"Space Grotesk", system-ui, sans-serif;--pl-font-wordmark:"Anurati", "Roboto", sans-serif}*,*:before,*:after{box-sizing:border-box}html,body{background:var(--pl-ground);margin:0;padding:0}body{font-family:var(--pl-font);color:var(--pl-color-111111);font-size:14px;line-height:1.45;-webkit-font-smoothing:antialiased}html,body{max-width:100%;overflow-x:hidden}:root{--pl-color-000000:#000000;--pl-color-111111:#111111;--pl-color-333333:#333333;--pl-color-3d3d3d:#3d3d3d;--pl-color-444444:#444444;--pl-color-4a4a4a:#4a4a4a;--pl-color-666666:#666666;--pl-color-6b6b6b:#6b6b6b;--pl-color-777777:#777777;--pl-color-7a7a7a:#7a7a7a;--pl-color-8a8a8a:#8a8a8a;--pl-color-9a9a9a:#9a9a9a;--pl-color-a5a5a5:#a5a5a5;--pl-color-b5b5b5:#b5b5b5;--pl-color-c4c4c4:#c4c4c4;--pl-color-c9c9c9:#c9c9c9;--pl-color-d6d6d6:#d6d6d6;--pl-color-d8d8d8:#d8d8d8;--pl-color-dcdcdc:#dcdcdc;--pl-color-dedede:#dedede;--pl-color-e0e0e0:#e0e0e0;--pl-color-e6e6e6:#e6e6e6;--pl-color-e7e7e7:#e7e7e7;--pl-color-ececec:#ececec;--pl-color-ededed:#ededed;--pl-color-eeeeee:#eeeeee;--pl-color-efedea:#efedea;--pl-color-efefef:#efefef;--pl-color-f0f0f0:#f0f0f0;--pl-color-f1efec:#f1efec;--pl-color-f1f1f1:#f1f1f1;--pl-color-f2f1ef:#f2f1ef;--pl-color-f2f2f2:#f2f2f2;--pl-color-f4f4f4:#f4f4f4;--pl-color-f5f5f5:#f5f5f5;--pl-color-f6f6f6:#f6f6f6;--pl-color-f7f6f4:#f7f6f4;--pl-color-f7f7f7:#f7f7f7;--pl-color-fafafa:#fafafa;--pl-color-ffffff:#ffffff}:root{--pl-color-3a3a3a:#3a3a3a;--pl-color-8f8f8f:#8f8f8f;--pl-color-d4d4d4:#d4d4d4;--pl-color-e4e4e4:#e4e4e4}:root{--pl-bg:var(--ws-ground);--pl-ground:var(--ws-ground);--pl-pane:#fff;--pl-pane-sunken:var(--ws-sage);--pl-surface:var(--ws-ground);--pl-ink:var(--ws-ink);--pl-mid:var(--ws-mid);--pl-muted:var(--ws-muted);--pl-hairline:var(--ws-line);--pl-border-input:var(--ws-line);--pl-radius-card:30px;--pl-font:"Space Grotesk",system-ui,sans-serif;--pl-lift-1:0 1px 2px #17271f06;--pl-lift-2:0 8px 24px #17271f09;--pl-color-111111:#17271f;--pl-color-333333:#34463b;--pl-color-3d3d3d:#34463b;--pl-color-6b6b6b:#566258;--pl-color-f2f1ef:#f2f2f5;--pl-color-f7f6f4:#edf3e7;--pl-color-fafafa:var(--ws-ground)}body{font-family:var(--pl-font);color:var(--ws-ink)}@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}:root{--pl-color-8a8a8a:#566258;--pl-color-9a9a9a:#566258;--pl-color-999999:#566258;--pl-color-888888:#566258}:root{--ws-ground:#f2f2f5;--ws-surface:#ffffff;--ws-sage:#edf3e7;--ws-ink:#17271f;--ws-mid:#34463b;--ws-muted:#566258;--ws-line:#d5ddd2;--ws-line-strong:#c5cfc1;--ws-primary:#000000;--ws-primary-hover:#282828;--ws-on-primary:#ffffff;--ws-chip:#e2e3e4;--ws-accent:#254f36;--ws-danger:#862c1c;--ws-danger-bg:#fff1ed;--ws-danger-line:#c97d72;color-scheme:light}</style><link rel="stylesheet" href="styles-PB5FXCNP.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="styles-PB5FXCNP.css"></noscript></head>
+<body>
+  <app-root></app-root>
+<link rel="modulepreload" href="chunk-ZSE2ZMFB.js"><link rel="modulepreload" href="chunk-7KOZH56T.js"><link rel="modulepreload" href="chunk-B6CJTDA3.js"><link rel="modulepreload" href="chunk-QLZLTISV.js"><link rel="modulepreload" href="chunk-PBKLAPKU.js"><link rel="modulepreload" href="chunk-3Z6JNY54.js"><script src="polyfills-FLOFTVUU.js" type="module"></script><script src="main-2JTEMOOE.js" type="module"></script></body>
+</html>

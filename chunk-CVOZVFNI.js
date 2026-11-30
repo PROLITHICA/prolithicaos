@@ -1,0 +1,1 @@
+import{a as n}from"./chunk-4SJM772X.js";import{La as a,Q as t,W as i}from"./chunk-3Z6JNY54.js";var o=class e{api=i(n);unread=a(0);refresh(){this.api.get("/notifications/").subscribe({next:r=>this.unread.set(r.unread),error:()=>{}})}static \u0275fac=function(c){return new(c||e)};static \u0275prov=t({token:e,factory:e.\u0275fac,providedIn:"root"})};export{o as a};

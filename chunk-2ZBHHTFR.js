@@ -1,0 +1,1 @@
+import{La as o,Q as i}from"./chunk-3Z6JNY54.js";var r=class t{title=o("");set(e){this.title.set(e)}clear(){this.title.set("")}static \u0275fac=function(a){return new(a||t)};static \u0275prov=i({token:t,factory:t.\u0275fac,providedIn:"root"})};export{r as a};
