@@ -3,7 +3,7 @@
 The Pages workflow publishes only the compiled Angular frontend. Django, uploads,
 the database, and account passwords are not published as site files.
 
-Pages uses `/PROLITHICAOS/` as the base path and hash routing for refreshable URLs.
+Pages serves the app at `/system/` (the repository name), so the build uses that base path, and hash routing for refreshable URLs.
 Set the repository Actions variable `PROLITHICA_API_ORIGIN` to the HTTPS origin
 hosting Django (without `/api` or a trailing slash), then rerun the Pages workflow.
 That backend must allow the Pages origin in its CORS configuration. Without an API
