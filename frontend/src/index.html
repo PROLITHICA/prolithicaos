@@ -3,6 +3,17 @@
 <head>
   <meta charset="utf-8">
   <title>Prolithica OS</title>
+  <script>
+    /* Deep links: the site's 404 page sends /system/<route> here as ?p=<route>.
+       Restore the real address before the app starts routing. */
+    (function () {
+      var q = new URLSearchParams(location.search), p = q.get('p');
+      if (p === null) return;
+      q.delete('p');
+      var rest = q.toString();
+      history.replaceState(null, '', '/system/' + p.replace(/^\/+/, '') + (rest ? '?' + rest : '') + location.hash);
+    })();
+  </script>
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f2f2f5" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0e0e10" media="(prefers-color-scheme: dark)">
