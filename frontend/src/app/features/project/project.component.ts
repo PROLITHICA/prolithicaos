@@ -75,7 +75,7 @@ export class ProjectComponent {
   readonly person = computed(() => this.auth.currentUser()?.display_name ?? '');
   readonly personTitle = computed(() => this.auth.currentUser()?.job_title ?? '');
 
-  /** Money tiles disappear rather than render `R ••••` for a role that may not see them. */
+  /** Money tiles disappear rather than render `KSh ••••` for a role that may not see them. */
   readonly figures = computed<ProjectFigure[]>(() => {
     const all = this.project()?.figures ?? [];
     return this.seesMoney() ? all : all.filter((f) => !MONEY_FIGURES.has(f.label));
@@ -257,9 +257,9 @@ export class ProjectComponent {
     ];
     if (this.seesMoney()) {
       fields.push(
-        { k: 'contract_value', l: 'Contract value (R)', p: '15200000' },
-        { k: 'budget_planned', l: 'Budget planned (R)', p: '9600000' },
-        { k: 'budget_spent', l: 'Budget spent (R)', p: '7800000' },
+        { k: 'contract_value', l: 'Contract value (KSh)', p: '15200000' },
+        { k: 'budget_planned', l: 'Budget planned (KSh)', p: '9600000' },
+        { k: 'budget_spent', l: 'Budget spent (KSh)', p: '7800000' },
         { k: 'margin_actual', l: 'Margin now %', p: '21' },
         { k: 'margin_planned', l: 'Margin planned %', p: '34' },
       );

@@ -3,13 +3,13 @@
 Every amount goes through :class:`MoneyField`, which is the shared
 ``apps.core.serializers.MoneyField`` with the design's two money styles and a
 per-field permission requirement.  A role without the requirement receives
-``R ••••`` — never a number.
+``KSh ••••`` — never a number.
 """
 from decimal import Decimal
 
 from rest_framework import serializers
 
-from apps.core.money import MASK, format_money, to_decimal
+from apps.core.money import CURRENCY, MASK, format_money, to_decimal
 from apps.core.serializers import MoneyField as CoreMoneyField
 
 from .models import (
@@ -24,8 +24,8 @@ DASH = "—"
 def money_text(value, millions=True, decimals=None, dash_when_zero=False):
     """Format an amount the way the design prints it.
 
-    ``millions`` gives ``R 2.40m``; otherwise ``R 128 400``.  With no explicit
-    ``decimals`` the design keeps one decimal minimum: ``R 62.0m``, ``R 0.94m``.
+    ``millions`` gives ``KSh 2.40m``; otherwise ``KSh 128,400``.  With no explicit
+    ``decimals`` the design keeps one decimal minimum: ``KSh 62.0m``, ``KSh 0.94m``.
     """
     if value is None:
         return DASH
@@ -39,7 +39,7 @@ def money_text(value, millions=True, decimals=None, dash_when_zero=False):
     text = f"{scaled:.2f}" if decimals is None else f"{scaled:.{decimals}f}"
     if decimals is None and text.endswith("0"):
         text = text[:-1]
-    return f"{sign}R {text}m"
+    return f"{sign}{CURRENCY} {text}m"
 
 
 class MoneyField(CoreMoneyField):

@@ -235,7 +235,7 @@ class ExpenseViewSet(FinanceViewSet):
                 {"label": "Project cost to date",
                  "value": masked_money(request.user, 21300000,
                                        requirements=PROJECT_MONEY),
-                 "note": "R 0.6m awaiting approval"},
+                 "note": "KSh 0.6m awaiting approval"},
                 {"label": "Recoverable",
                  "value": str(Expense.objects.filter(recoverable=True).count()),
                  "note": "under a delay clause"},
@@ -431,7 +431,7 @@ def receivables_ageing(user):
     ]
     return {
         "title": "Receivables ageing",
-        "subtitle": "R 6.9m outstanding across 4 invoices",
+        "subtitle": "KSh 6.9m outstanding across 4 invoices",
         "total": masked_money(user, figures.AGEING_TOTAL),
         "total_note": "outstanding",
         "buckets": buckets,

@@ -84,7 +84,7 @@ Permission is enforced in three layers, all server-side:
 
 1. **Endpoint** — `HasAreaPermission` checks the role's level for the area a view declares.
 2. **Scope** — `company`, `assigned_projects` or `own_records` narrows every queryset.
-3. **Field** — amounts render as `R ••••` for roles below `restricted` on `financials`.
+3. **Field** — amounts render as `KSh ••••` for roles below `restricted` on `financials`.
 
 Levels run `none < read < contribute < restricted < full < approve < administer`.
 The Angular client mirrors the same map for hiding UI, but the server is the authority.

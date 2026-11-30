@@ -37,7 +37,7 @@ interface AmendResult { record: ContractDetail; toast: string; }
 const AMEND_FIELDS: FieldSpec[] = [
   { k: 'change_request', l: 'Change request', p: 'CR-014 — optional' },
   { k: 'name', l: 'Amendment', p: 'What is changing' },
-  { k: 'meta', l: 'Note', p: 'Approved 30 Jul · R 0.38m assessed', t: 'area' },
+  { k: 'meta', l: 'Note', p: 'Approved 30 Jul · KSh 0.38m assessed', t: 'area' },
 ];
 
 /** `/contracts/:ref` — the contract screen (design lines 1306-1355). */

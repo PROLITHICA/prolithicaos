@@ -23,12 +23,12 @@ ANALYSES = [
         "keywords": ["owe", "owes", "receivable", "million", "debt", "outstanding"],
         "question": "Which clients owe more than a million?",
         "source": "5 invoices · 4 organisations",
-        "answer": "AN-PBO owes R 5.14m, of which R 2.10m is past terms on INV-2071 while its "
-                  "funding partner disburses. Correctional Services owes R 3.30m, all within terms.",
+        "answer": "AN-PBO owes KSh 5.14m, of which KSh 2.10m is past terms on INV-2071 while its "
+                  "funding partner disburses. Correctional Services owes KSh 3.30m, all within terms.",
         "rows": [
-            {"record": "AN-PBO", "detail": "INV-2071 overdue 14 days", "figure": "R 5.14m"},
+            {"record": "AN-PBO", "detail": "INV-2071 overdue 14 days", "figure": "KSh 5.14m"},
             {"record": "Correctional Services",
-             "detail": "INV-2084 part paid, INV-2093 draft", "figure": "R 3.30m"},
+             "detail": "INV-2084 part paid, INV-2093 draft", "figure": "KSh 3.30m"},
         ],
         "area": "finance",
     },
@@ -41,10 +41,10 @@ ANALYSES = [
                   "already with the client.",
         "rows": [
             {"record": "Offender records II", "detail": "Negotiation · closes 12 Sep",
-             "figure": "R 11.2m"},
+             "figure": "KSh 11.2m"},
             {"record": "Analytics module", "detail": "Proposal out · closes 28 Aug",
-             "figure": "R 4.6m"},
-            {"record": "Costing tool", "detail": "Scoping · NDA outstanding", "figure": "R 8.9m"},
+             "figure": "KSh 4.6m"},
+            {"record": "Costing tool", "detail": "Scoping · NDA outstanding", "figure": "KSh 8.9m"},
         ],
         "area": "company_performance",
     },
@@ -69,8 +69,8 @@ ANALYSES = [
         "answer": "The LIMS margin, the overdue AN-PBO invoice, and the DCS client-side extract "
                   "that is holding two engineers and blocking milestone 2 certification.",
         "rows": [
-            {"record": "LIMS margin", "detail": "Owner Jude Ang’edu", "figure": "R 1.9m"},
-            {"record": "INV-2071 unpaid", "detail": "Owner Franklin Karanja", "figure": "R 2.1m"},
+            {"record": "LIMS margin", "detail": "Owner Jude Ang’edu", "figure": "KSh 1.9m"},
+            {"record": "INV-2071 unpaid", "detail": "Owner Franklin Karanja", "figure": "KSh 2.1m"},
             {"record": "DCS extract", "detail": "Owner Edwin Ndiritu", "figure": "3 weeks"},
         ],
         "area": "company_performance",
@@ -85,7 +85,7 @@ def suggestions():
 def answer(question, user):
     """Match a question to an analysis, then redact anything outside the user's permissions."""
     from apps.accounts.permissions import user_has_level
-    from apps.core.money import MASK
+    from apps.core.money import CURRENCY, MASK
 
     text = (question or "").lower()
     best, best_score = ANALYSES[0], 0
@@ -109,7 +109,7 @@ def answer(question, user):
     rows = []
     for row in best["rows"]:
         figure = row["figure"]
-        if not can_see_money and figure.startswith("R "):
+        if not can_see_money and figure.startswith(CURRENCY + " "):
             figure = MASK
         rows.append({**row, "figure": figure})
 

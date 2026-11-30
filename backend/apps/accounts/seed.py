@@ -153,7 +153,7 @@ AUDIT = [
     ("18 Aug, 07:52", "Jude Ang’edu", "Posted progress update", "PRJ-041",
      "Blocker · client extract", "routine"),
     ("17 Aug, 15:31", "Franklin Karanja", "Approved expense", "EXP-318",
-     "R 128 400 · licence renewal", "financial"),
+     "KSh 128,400 · licence renewal", "financial"),
     ("16 Aug, 09:12", "Grace Mwende", "Uploaded document", "CTR-041",
      "M4 acceptance pack", "routine"),
     ("14 Aug, 17:40", "Newton Brian", "Granted temporary access", "Role · Technical lead",

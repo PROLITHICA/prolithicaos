@@ -8,12 +8,12 @@ company's recorded position so the desk is never blank.
 from django.apps import apps as django_apps
 
 from apps.accounts.permissions import user_has_level
-from apps.core.money import MASK
+from apps.core.money import CURRENCY, MASK
 
 ATTENTION = [
     {
         "title": "INV-2071 is fourteen days overdue",
-        "meta": "PBO System · AN-PBO · R 2.1m · third reminder sent 12 August",
+        "meta": "PBO System · AN-PBO · KSh 2.1m · third reminder sent 12 August",
         "state": "Critical", "tag_class": "tag-accent-2", "when": "Due 3 Aug",
         "action": "Open invoice", "route": "/finance", "area": "finance",
     },
@@ -25,7 +25,7 @@ ATTENTION = [
     },
     {
         "title": "CR-014 is approved but unpriced",
-        "meta": "Cost is in the project, revenue is not · R 0.52m assessed",
+        "meta": "Cost is in the project, revenue is not · KSh 0.52m assessed",
         "state": "Decision", "tag_class": "tag-outline", "when": "4 days waiting",
         "action": "Open LIMS", "route": "/projects/PRJ-041", "area": "delivery",
     },
@@ -49,13 +49,13 @@ CAPACITY = [
 ]
 
 DECISIONS = [
-    {"text": "Reprice CR-014 on LIMS at R 0.52m",
+    {"text": "Reprice CR-014 on LIMS at KSh 0.52m",
      "meta": "Assessed by delivery · 4 days waiting", "cta": "Approve",
      "action": "price-cr-014",
-     "toast": "CR-014 repriced to R 0.52m. Contract CTR-041, the LIMS budget and milestone 4 "
+     "toast": "CR-014 repriced to KSh 0.52m. Contract CTR-041, the LIMS budget and milestone 4 "
               "billing were updated."},
     {"text": "Release milestone 3 payment terms for DCS",
-     "meta": "Finance requested · affects R 2.4m", "cta": "Review",
+     "meta": "Finance requested · affects KSh 2.4m", "cta": "Review",
      "action": "release-dcs-m3",
      "toast": "Payment terms sent to Finance for issue. DCS milestone 3 is now billable."},
     {"text": "Sign off the AN-PBO renewal position",
@@ -71,7 +71,7 @@ def _mask_money(payload, user):
         return {k: _mask_money(v, user) for k, v in payload.items()}
     if isinstance(payload, list):
         return [_mask_money(v, user) for v in payload]
-    if isinstance(payload, str) and payload.startswith("R "):
+    if isinstance(payload, str) and payload.startswith(CURRENCY + " "):
         return MASK
     return payload
 

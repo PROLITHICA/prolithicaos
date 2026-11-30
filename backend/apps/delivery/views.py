@@ -210,8 +210,8 @@ class ProjectViewSet(DeliveryViewSet):
             "subtitle": "Everything in delivery, with health, stage and commercial position.",
             "stats": [
                 {"label": "Active projects", "value": "4", "note": "1 at risk"},
-                {"label": "Contracted in delivery", "value": "R 33.9m",
-                 "note": "R 21.3m cost to date"},
+                {"label": "Contracted in delivery", "value": "KSh 33.9m",
+                 "note": "KSh 21.3m cost to date"},
                 {"label": "On schedule", "value": "3 of 4", "note": "LIMS 9 days late"},
             ],
             "cols": ["Project", "Organisation", "Manager", "Stage", "Complete", "Margin",
@@ -323,8 +323,8 @@ class MilestoneViewSet(DeliveryViewSet):
             "subtitle": "Where delivery meets billing. An accepted milestone is a billable "
                         "event.",
             "stats": [
-                {"label": "Due in 30 days", "value": "4", "note": "R 9.9m of billing"},
-                {"label": "Accepted, unbilled", "value": "2", "note": "R 3.26m"},
+                {"label": "Due in 30 days", "value": "4", "note": "KSh 9.9m of billing"},
+                {"label": "Accepted, unbilled", "value": "2", "note": "KSh 3.26m"},
                 {"label": "Late", "value": "1", "note": "LIMS M4, 9 days"},
             ],
             "cols": ["Milestone", "Project", "Owner", "Planned", "Value", "Acceptance",
@@ -459,7 +459,7 @@ class RiskViewSet(viewsets.ReadOnlyModelViewSet):
         response = super().list(request, *args, **kwargs)
         response.data["view"] = {
             "title": "Risk register",
-            "subtitle": "Three projects carry risk that is now commercial. Exposure R 4.0m and "
+            "subtitle": "Three projects carry risk that is now commercial. Exposure KSh 4.0m and "
                         "three weeks of schedule.",
             "stats": [],
             "cols": ["Severity", "Risk", "Owner", "Exposure", "Raised"],
@@ -579,7 +579,7 @@ class SupportTicketViewSet(DeliveryViewSet):
             "stats": [
                 {"label": "Open tickets", "value": "7", "note": "1 breaching SLA"},
                 {"label": "SLA met, 30 days", "value": "94%", "note": "31 of 33"},
-                {"label": "Support revenue", "value": "R 2.4m", "note": "annualised"},
+                {"label": "Support revenue", "value": "KSh 2.4m", "note": "annualised"},
             ],
             "cols": ["Ticket", "Organisation", "System", "Severity", "Owner", "SLA remaining",
                      "State"],
@@ -685,12 +685,12 @@ class TechDeskView(APIView):
                     "restricted_note": "Request access from Newton Brian · every grant is "
                                        "audited",
                     "granted_body": (
-                        "Access granted for this session. LIMS: contract R 15.2m, invoiced "
-                        "R 9.2m, margin 21% against a planned 34%."
+                        "Access granted for this session. LIMS: contract KSh 15.2m, invoiced "
+                        "KSh 9.2m, margin 21% against a planned 34%."
                         if lims is None
                         else "Access granted for this session. "
-                             f"{lims.name}: contract R {lims.contract_value / 1000000:.1f}m, "
-                             f"invoiced R {lims.invoiced / 1000000:.1f}m, "
+                             f"{lims.name}: contract KSh {lims.contract_value / 1000000:.1f}m, "
+                             f"invoiced KSh {lims.invoiced / 1000000:.1f}m, "
                              f"margin {lims.margin_actual.normalize():f}% against a planned "
                              f"{lims.margin_planned.normalize():f}%."
                     ),

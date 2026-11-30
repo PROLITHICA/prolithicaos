@@ -118,7 +118,7 @@ INVOICED_VS_RECEIVED = {
     "legend": [
         {"label": "Invoiced", "colour": INK},
         {"label": "Received", "colour": "#d6d6d6"},
-        {"label": "August collection short by R 2.1m", "colour": ATTENTION},
+        {"label": "August collection short by KSh 2.1m", "colour": ATTENTION},
     ],
 }
 
@@ -131,7 +131,7 @@ FINANCE_FIGURES = [
     {"label": "Overdue", "amount": Decimal("2100000"), "note": "1 invoice · 14 days",
      "col": ATTENTION, "w": "30%"},
     {"label": "Project cost to date", "amount": Decimal("21300000"),
-     "note": "R 0.6m awaiting approval", "col": INK, "w": "64%"},
+     "note": "KSh 0.6m awaiting approval", "col": INK, "w": "64%"},
 ]
 
 # ── Receivables ageing donut ────────────────────────────────────────────────

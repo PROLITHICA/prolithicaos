@@ -10,7 +10,7 @@ from . import seed
 from .models import BillableItem, Expense, Invoice, ProfitabilitySnapshot
 from .serializers import ExpenseSerializer, InvoiceSerializer, ProfitabilitySerializer
 
-MASK = "R ••••"
+MASK = "KSh ••••"
 
 
 def make_role(slug, grants, scope="company"):
@@ -91,7 +91,7 @@ class MaskingTests(FinanceTestCase):
     def test_technical_lead_sees_project_cost_but_not_company_cash(self):
         row = ProfitabilitySnapshot.objects.get(project_label="LIMS")
         data = ProfitabilitySerializer(row, context=self.context_for(self.tech)).data
-        self.assertEqual(data["cost_display"], "R 7.8m")
+        self.assertEqual(data["cost_display"], "KSh 7.8m")
         self.assertEqual(data["contract_display"], MASK)
         self.assertEqual(data["invoiced_display"], MASK)
         self.assertEqual(data["paid_display"], MASK)
@@ -109,16 +109,16 @@ class MaskingTests(FinanceTestCase):
         response = self.client.get("/api/dashboard/finance/")
         self.assertEqual(response.status_code, 200)
         figures = {f["label"]: f["value"] for f in response.data["figures"]}
-        self.assertEqual(figures["Invoiced this year"], "R 41.6m")
-        self.assertEqual(figures["Overdue"], "R 2.1m")
+        self.assertEqual(figures["Invoiced this year"], "KSh 41.6m")
+        self.assertEqual(figures["Overdue"], "KSh 2.1m")
         buckets = {b["label"]: b["value"]
                    for b in response.data["receivables"]["buckets"]}
-        self.assertEqual(buckets["Current"], "R 3.1m")
-        self.assertEqual(buckets["1–30 days"], "R 1.7m")
-        self.assertEqual(buckets["Overdue"], "R 2.1m")
-        self.assertEqual(response.data["receivables"]["total"], "R 6.9m")
+        self.assertEqual(buckets["Current"], "KSh 3.1m")
+        self.assertEqual(buckets["1–30 days"], "KSh 1.7m")
+        self.assertEqual(buckets["Overdue"], "KSh 2.1m")
+        self.assertEqual(response.data["receivables"]["total"], "KSh 6.9m")
         rows = {r["ref"]: r for r in response.data["invoices"]["rows"]}
-        self.assertEqual(rows["INV-2071"]["amount_display"], "R 2.10m")
+        self.assertEqual(rows["INV-2071"]["amount_display"], "KSh 2.10m")
         self.assertEqual(rows["INV-2088"]["outstanding_display"], "—")
 
     def test_kpi_cards_carry_the_design_numbers(self):
@@ -126,12 +126,12 @@ class MaskingTests(FinanceTestCase):
         response = self.client.get("/api/finance/kpis/")
         self.assertEqual(response.status_code, 200)
         kpis = {k["key"]: k for k in response.data["kpis"]}
-        self.assertEqual(kpis["revenue"]["value"], "R 48.2m")
-        self.assertIn("R 62.0m annual plan", kpis["revenue"]["note"])
-        self.assertEqual(kpis["pipeline"]["value"], "R 31.4m")
-        self.assertEqual(kpis["receivables"]["value"], "R 6.9m")
-        self.assertEqual(kpis["receivables"]["aside"], "R 2.1m overdue")
-        self.assertEqual(kpis["cash"]["value"], "R 12.7m")
+        self.assertEqual(kpis["revenue"]["value"], "KSh 48.2m")
+        self.assertIn("KSh 62.0m annual plan", kpis["revenue"]["note"])
+        self.assertEqual(kpis["pipeline"]["value"], "KSh 31.4m")
+        self.assertEqual(kpis["receivables"]["value"], "KSh 6.9m")
+        self.assertEqual(kpis["receivables"]["aside"], "KSh 2.1m overdue")
+        self.assertEqual(kpis["cash"]["value"], "KSh 12.7m")
         self.assertEqual(len(response.data["margin_chart"]["months"]), 8)
 
 
@@ -144,7 +144,7 @@ class BillingActionTests(FinanceTestCase):
         self.assertEqual(response.status_code, 200)
         self.assertEqual(
             response.data["toast"],
-            "INV-2091 raised for R 2.40m against DCS milestone 3. Client balance, "
+            "INV-2091 raised for KSh 2.40m against DCS milestone 3. Client balance, "
             "project position and receivables updated.",
         )
         invoice = Invoice.objects.get(ref="INV-2091")
@@ -160,7 +160,7 @@ class BillingActionTests(FinanceTestCase):
         response = self.client.post(f"/api/billable/{item.id}/generate-invoice/")
         self.assertEqual(
             response.data["toast"],
-            "INV-2092 scheduled for 1 September, R 0.86m, against the PBO System "
+            "INV-2092 scheduled for 1 September, KSh 0.86m, against the PBO System "
             "support renewal.",
         )
         self.assertTrue(Invoice.objects.filter(ref="INV-2092").exists())
@@ -189,17 +189,17 @@ class ExpenseActionTests(FinanceTestCase):
         self.client.force_authenticate(self.finance)
         self.assertEqual(
             self.approve("EXP-317").data["toast"],
-            "R 42 800 approved and posted to the LIMS actual cost. "
+            "KSh 42,800 approved and posted to the LIMS actual cost. "
             "Project margin recalculated.",
         )
         self.assertEqual(
             self.approve("EXP-318").data["toast"],
-            "R 128 400 approved. Variance against assumption A-04 flagged on the "
+            "KSh 128,400 approved. Variance against assumption A-04 flagged on the "
             "LIMS margin view.",
         )
         self.assertEqual(
             self.approve("EXP-319").data["toast"],
-            "R 640 000 approved and marked recoverable under the DCS delay clause. "
+            "KSh 640,000 approved and marked recoverable under the DCS delay clause. "
             "Change request drafted.",
         )
         self.assertEqual(
@@ -230,11 +230,11 @@ class ProfitabilityTests(FinanceTestCase):
         first = response.data["results"][0]
         self.assertEqual(
             [c["value"] for c in first["cells"]],
-            ["LIMS", "R 15.2m", "R 9.2m", "R 7.1m", "R 7.8m", "21%", "14% at close"],
+            ["LIMS", "KSh 15.2m", "KSh 9.2m", "KSh 7.1m", "KSh 7.8m", "21%", "14% at close"],
         )
         self.assertEqual(first["cells"][6]["tag_class"], "tag-accent-2")
         portal = response.data["results"][3]
-        self.assertEqual(portal["paid_display"], "R 0.0m")
+        self.assertEqual(portal["paid_display"], "KSh 0.0m")
 
     def test_rebuild_returns_the_design_toast(self):
         self.client.force_authenticate(self.finance)

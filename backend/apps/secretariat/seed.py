@@ -244,7 +244,7 @@ def seed_day():
 
     # Decisions waiting on the executive, each pointing at the record it moves.
     APPROVALS = [
-        ("Price CR-014 on LIMS at R 0.52m",
+        ("Price CR-014 on LIMS at KSh 0.52m",
          "Assessed by delivery · the cost is already in the project",
          "change_price", "520000", "4 days waiting", "Jude Ang’edu",
          "crm", "ChangeRequest", "CR-014", "/changes/CR-014", "Approve"),
@@ -253,7 +253,7 @@ def seed_day():
          "expense", "128400", "2 days waiting", "Edwin Ndiritu",
          "finance", "Expense", "EXP-318", "/finance", "Approve"),
         ("Release DCS milestone 3 for billing",
-         "Accepted by the client on 14 August · R 2.40m",
+         "Accepted by the client on 14 August · KSh 2.40m",
          "billing", "2400000", "Today", "Franklin Karanja",
          "finance", "BillableItem", "BILL-DCS-M3", "/finance", "Release"),
         ("Send the CTR-041 amendment for signature",
@@ -277,7 +277,7 @@ def seed_day():
         ApprovalRequest.objects.update_or_create(
             assigned_to=finance, title="Confirm the AN-PBO payment plan",
             defaults={
-                "detail": "INV-2071 · R 2.10m past terms · third reminder sent",
+                "detail": "INV-2071 · KSh 2.10m past terms · third reminder sent",
                 "kind": "renewal", "amount": "2100000", "waiting_label": "Today",
                 "requested_by_name": "Newton Brian", "cta": "Confirm",
                 "route": "/finance", "order": 0,

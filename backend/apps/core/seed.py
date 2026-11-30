@@ -3,7 +3,7 @@ from .models import Notification
 
 # title, body, kind, record ref, route
 CRITICAL = [
-    ("INV-2071 overdue by 14 days · R 2.1m", "AN-PBO · third reminder sent 12 Aug",
+    ("INV-2071 overdue by 14 days · KSh 2.1m", "AN-PBO · third reminder sent 12 Aug",
      "finance", "INV-2071", "/finance"),
     ("INC-214 has breached its SLA by 2 hours",
      "Ukulima House · committees portal · P1", "risk", "INC-214", "/records/support"),
@@ -11,7 +11,7 @@ CRITICAL = [
 ACTIONABLE = [
     ("CR-014 approved but not priced", "LIMS · 5.1 points of margin",
      "delivery", "CR-014", "/changes/CR-014"),
-    ("DCS milestone 3 accepted and ready to bill", "R 2.40m · CTR-038",
+    ("DCS milestone 3 accepted and ready to bill", "KSh 2.40m · CTR-038",
      "delivery", "CTR-038", "/finance"),
     ("AN-PBO support renewal notice due 7 Sep", "CTR-022 · secretariat holding",
      "delivery", "CTR-022", "/contracts/CTR-041"),
