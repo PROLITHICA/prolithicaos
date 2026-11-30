@@ -1,7 +1,7 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 
 import { AuthService } from '../../../core/auth.service';
 import { deployment } from '../../../core/deployment';
@@ -11,7 +11,7 @@ import { ToastService } from '../../../core/toast.service';
 @Component({
   selector: 'app-login',
   standalone: true,
-  imports: [FormsModule],
+  imports: [FormsModule, RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './login.component.html',
   styleUrl: './login.component.css',
@@ -22,7 +22,8 @@ export class LoginComponent {
   private readonly route = inject(ActivatedRoute);
   private readonly toasts = inject(ToastService);
 
-  readonly email = signal('');
+  /** Prefilled after setting a password from an onboarding link. */
+  readonly email = signal(inject(ActivatedRoute).snapshot.queryParamMap.get('email') ?? '');
   readonly password = signal('');
   readonly busy = signal(false);
   readonly error = signal('');

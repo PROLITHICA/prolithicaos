@@ -274,3 +274,38 @@ class AuditEvent(BaseModel):
             "financial": "tag-outline",
             "routine": "tag-neutral",
         }[self.event_class]
+
+
+class AccessRequest(BaseModel):
+    """Someone asking to join the workspace. Nothing is granted until a CEO approves."""
+
+    STATE = [
+        ("pending", "Waiting for review"),
+        ("approved", "Approved"),
+        ("declined", "Declined"),
+    ]
+    full_name = models.CharField(max_length=80)
+    email = models.EmailField()
+    phone = models.CharField(max_length=30, blank=True)
+    department = models.ForeignKey(
+        Department, null=True, blank=True, on_delete=models.SET_NULL, related_name="access_requests"
+    )
+    job_title = models.CharField(max_length=80, blank=True)
+    note = models.TextField(blank=True, max_length=1000)
+    state = models.CharField(max_length=10, choices=STATE, default="pending")
+    admin_notified = models.BooleanField(default=False)
+    decided_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL, null=True, blank=True, on_delete=models.SET_NULL, related_name="+"
+    )
+    decided_at = models.DateTimeField(null=True, blank=True)
+    decision_note = models.CharField(max_length=300, blank=True)
+    account = models.ForeignKey(
+        settings.AUTH_USER_MODEL, null=True, blank=True, on_delete=models.SET_NULL,
+        related_name="access_requests",
+    )
+
+    class Meta:
+        ordering = ["-created_at"]
+
+    def __str__(self):
+        return f"{self.full_name} <{self.email}> · {self.state}"

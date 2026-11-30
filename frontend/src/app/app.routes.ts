@@ -35,6 +35,17 @@ export const routes: Routes = [
   },
 
   {
+    path: 'request-access',
+    title: 'Request access · Prolithica OS',
+    loadComponent: () => import('./features/auth/request-access/request-access.component').then((m) => m.RequestAccessComponent),
+  },
+  {
+    path: 'activate',
+    title: 'Set your password · Prolithica OS',
+    loadComponent: () => import('./features/auth/activate/activate.component').then((m) => m.ActivateComponent),
+  },
+
+  {
     path: '',
     canActivate: [authGuard],
     loadComponent: () => import('./layout/shell.component').then((m) => m.ShellComponent),

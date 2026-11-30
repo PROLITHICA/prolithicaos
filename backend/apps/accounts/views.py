@@ -273,6 +273,20 @@ class AccountAdminViewSet(viewsets.ModelViewSet):
         )
 
 
+    @action(detail=True, methods=["post"], url_path="setup-link")
+    def setup_link(self, request, pk=None):
+        """A fresh one-time link to choose a password: first sign-in or a reset."""
+        from .onboarding import issue_setup_link
+
+        user = self.get_object()
+        if not user.is_active or user.state == "suspended":
+            return Response({"detail": "Reactivate this account before sending a link."},
+                            status=status.HTTP_409_CONFLICT)
+        link, emailed = issue_setup_link(request.user, user)
+        return Response({"setup_link": link, "emailed": emailed,
+                         "toast": f"New set-password link ready for {user.display_name}."})
+
+
 class AuditViewSet(viewsets.ReadOnlyModelViewSet):
     """The log is read-only for everyone, including administrators."""
 

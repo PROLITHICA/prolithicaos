@@ -2,6 +2,7 @@
 from django.urls import include, path
 from rest_framework.routers import DefaultRouter
 
+from apps.accounts import onboarding
 from apps.accounts import views as account_views
 
 router = DefaultRouter()
@@ -13,6 +14,7 @@ router.register("people", account_views.PersonViewSet, basename="person")
 router.register("users", account_views.AccountAdminViewSet, basename="user")
 router.register("directory", account_views.UserDirectoryViewSet, basename="directory")
 router.register("audit", account_views.AuditViewSet, basename="audit")
+router.register("access-requests", onboarding.AccessRequestViewSet, basename="access-request")
 
 urlpatterns = [
     path("workspace/", include("apps.workforce.urls")),

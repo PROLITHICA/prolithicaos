@@ -50,3 +50,31 @@ node e2e/company-workspace.mjs
 The browser check uses the existing local demo CEO account and exercises responsive screens without creating employee or message records. API tests use an isolated temporary database.
 
 Email password-reset delivery is not configured. The UI directs employees to their administrator; it does not claim an email was sent. Existing MFA/session interface scaffolding is not a substitute for a completed MFA provider integration.
+
+## Onboarding new employees
+
+1. **Request access.** A new starter opens *Request access* on the sign-in page
+   (`/request-access`) and gives their name, work email, department, job title and a
+   note. Nothing is granted. The request is saved, emailed to `PROLITHICA_ONBOARDING_EMAIL`
+   (default `admin@prolithica.com`), and every CEO gets an in-app notification.
+   The form answers identically whether or not the email already has an account,
+   is rate limited (`PROLITHICA_ACCESS_REQUEST_RATE`, default 5 per hour per address)
+   and has a hidden honeypot field for bots.
+2. **Review.** A CEO opens *Users and permissions*, reviews the request, chooses a role
+   and department (and head-of-department if needed), then approves or declines.
+   Declining emails the person, with an optional reason.
+3. **Choose a password.** Approval creates the account in the *Invited* state with no
+   usable password, and issues a one-time link (`/activate?...`, valid 7 days). The link
+   is emailed to the employee and also shown to the CEO to copy, so onboarding works
+   before email is set up. Using it sets the password and activates the account.
+
+A CEO can also send any active employee a fresh link with **Send set-password link**
+when editing their account. This is the password reset until self-service reset exists.
+
+### Email
+
+Set `PROLITHICA_EMAIL_HOST`, `PROLITHICA_EMAIL_USER`, `PROLITHICA_EMAIL_PASSWORD`
+(and optionally `PROLITHICA_EMAIL_PORT`, default 587, `PROLITHICA_EMAIL_TLS`, default on,
+and `PROLITHICA_FROM_EMAIL`). Until `PROLITHICA_EMAIL_HOST` is set, every email is written
+to the server log instead of being sent, and nothing fails. `PROLITHICA_APP_URL`
+(default `https://www.prolithica.com/system`) is used to build links in emails.

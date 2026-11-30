@@ -20,6 +20,21 @@ services:
         sync: false   # set manually: https://www.prolithica.com
       - key: PROLITHICA_TRUSTED_ORIGINS
         sync: false   # set manually: https://www.prolithica.com
+      # Onboarding: access requests are emailed here and reviewed by a CEO.
+      - key: PROLITHICA_ONBOARDING_EMAIL
+        value: admin@prolithica.com
+      - key: PROLITHICA_APP_URL
+        value: https://www.prolithica.com/system
+      # Until PROLITHICA_EMAIL_HOST is set, emails are written to the service log
+      # instead of being sent; requests are still saved and shown to CEOs in-app.
+      - key: PROLITHICA_EMAIL_HOST
+        sync: false   # e.g. smtp.gmail.com or your provider's SMTP host
+      - key: PROLITHICA_EMAIL_USER
+        sync: false
+      - key: PROLITHICA_EMAIL_PASSWORD
+        sync: false
+      - key: PROLITHICA_FROM_EMAIL
+        sync: false   # e.g. Prolithica OS <no-reply@prolithica.com>
 
 databases:
   - name: prolithica-db

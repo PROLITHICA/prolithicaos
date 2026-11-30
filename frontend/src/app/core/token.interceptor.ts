@@ -28,7 +28,9 @@ export const tokenInterceptor: HttpInterceptorFn = (
 
   const isAuthCall = request.url.includes('/api/auth/login/')
     || request.url.includes('/api/auth/refresh/')
-    || request.url.includes('/api/auth/password/reset/');
+    || request.url.includes('/api/auth/password/reset/')
+    || request.url.includes('/api/auth/access-requests/')
+    || request.url.includes('/api/auth/setup/');
 
   const token = auth.accessToken;
   const outgoing = token && !isAuthCall ? withToken(request, token) : request;

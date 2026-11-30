@@ -120,6 +120,11 @@ REST_FRAMEWORK = {
         "rest_framework.filters.OrderingFilter",
     ),
     "DATETIME_FORMAT": "%Y-%m-%dT%H:%M:%S%z",
+    # Only views that opt in with ``throttle_scope`` are rate limited.
+    "DEFAULT_THROTTLE_RATES": {
+        "access_request": os.environ.get("PROLITHICA_ACCESS_REQUEST_RATE", "5/hour"),
+        "account_setup": "20/hour",
+    },
 }
 
 SIMPLE_JWT = {
@@ -150,3 +155,26 @@ LOGGING = {
     "handlers": {"console": {"class": "logging.StreamHandler"}},
     "root": {"handlers": ["console"], "level": "INFO"},
 }
+
+# ── Onboarding ─────────────────────────────────────────────────────────────
+# New starters request access from the sign-in page; each request is emailed
+# here and waits for a CEO to approve it.
+ONBOARDING_ADMIN_EMAIL = os.environ.get("PROLITHICA_ONBOARDING_EMAIL", "admin@prolithica.com")
+# Public address of the app, used to build review and set-password links.
+APP_URL = os.environ.get("PROLITHICA_APP_URL", "https://www.prolithica.com/system").rstrip("/")
+# A set-password link stays valid for this long, then the CEO issues a new one.
+PASSWORD_RESET_TIMEOUT = 7 * 24 * 60 * 60
+
+# Mail goes to the console log until SMTP is configured, so nothing is lost and
+# nothing fails while the mailbox is being set up.
+DEFAULT_FROM_EMAIL = os.environ.get("PROLITHICA_FROM_EMAIL", "Prolithica OS <no-reply@prolithica.com>")
+EMAIL_HOST = os.environ.get("PROLITHICA_EMAIL_HOST", "")
+if EMAIL_HOST:
+    EMAIL_BACKEND = "django.core.mail.backends.smtp.EmailBackend"
+    EMAIL_PORT = int(os.environ.get("PROLITHICA_EMAIL_PORT", "587"))
+    EMAIL_HOST_USER = os.environ.get("PROLITHICA_EMAIL_USER", "")
+    EMAIL_HOST_PASSWORD = os.environ.get("PROLITHICA_EMAIL_PASSWORD", "")
+    EMAIL_USE_TLS = os.environ.get("PROLITHICA_EMAIL_TLS", "1") == "1"
+    EMAIL_TIMEOUT = 15
+else:
+    EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"

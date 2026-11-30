@@ -2,7 +2,7 @@ from django.urls import include, path
 from rest_framework.routers import DefaultRouter
 from rest_framework_simplejwt.views import TokenRefreshView
 
-from . import views
+from . import onboarding, views
 
 router = DefaultRouter()
 router.register("sessions", views.SessionViewSet, basename="session")
@@ -17,5 +17,7 @@ urlpatterns = [
     path("mfa/", views.MfaView.as_view(), name="mfa"),
     path("delegation/", views.DelegationView.as_view(), name="delegation"),
     path("preferences/", views.PreferencesView.as_view(), name="preferences"),
+    path("access-requests/", onboarding.AccessRequestCreateView.as_view(), name="access-request"),
+    path("setup/", onboarding.AccountSetupView.as_view(), name="account-setup"),
     path("", include(router.urls)),
 ]
