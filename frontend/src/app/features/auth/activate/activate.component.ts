@@ -4,20 +4,21 @@ import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 
 import { ApiService } from '../../../core/api.service';
+import { ThemeToggleComponent } from '../../../shared/ui/theme-toggle/theme-toggle.component';
 import { ToastService } from '../../../core/toast.service';
 
 /** Public page reached from the one-time link: choose your own password. */
 @Component({
   selector: 'app-activate',
   standalone: true,
-  imports: [FormsModule, RouterLink],
+  imports: [FormsModule, RouterLink, ThemeToggleComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrls: ['../login/login.component.css', '../onboarding.css'],
   template: `
 <div class="login-page">
   <header>
     <a href="https://www.prolithica.com" aria-label="Prolithica company website"><img src="assets/brand/prolithica-lockup.svg" alt="PROLITHICA"></a>
-    <span>Company workspace</span>
+    <span class="header-tools"><span>Company workspace</span><app-theme-toggle /></span>
   </header>
   <main>
     <section class="login-story">

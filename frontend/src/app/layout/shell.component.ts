@@ -10,6 +10,7 @@ import {
 import { filter } from 'rxjs';
 
 import { ThemeService } from '../core/theme.service';
+import { ThemeToggleComponent } from '../shared/ui/theme-toggle/theme-toggle.component';
 import { ApiService } from '../core/api.service';
 import { AuthService } from '../core/auth.service';
 import { LoadingService } from '../core/loading.service';
@@ -28,7 +29,7 @@ const HOME_ROUTES: Record<string, string> = {
 @Component({
   selector: 'app-shell',
   standalone: true,
-  imports: [ThemeColorPipe,
+  imports: [ThemeColorPipe, ThemeToggleComponent,
     RouterOutlet, RouterLink, RouterLinkActive, FormsModule,
     BreadcrumbsComponent, SkeletonComponent, ToastHostComponent,
   ],

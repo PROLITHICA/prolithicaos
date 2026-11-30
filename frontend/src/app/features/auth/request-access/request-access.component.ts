@@ -4,6 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 
 import { ApiService } from '../../../core/api.service';
+import { ThemeToggleComponent } from '../../../shared/ui/theme-toggle/theme-toggle.component';
 import { deployment } from '../../../core/deployment';
 
 interface Department { id: string; label: string; }
@@ -12,14 +13,14 @@ interface Department { id: string; label: string; }
 @Component({
   selector: 'app-request-access',
   standalone: true,
-  imports: [FormsModule, RouterLink],
+  imports: [FormsModule, RouterLink, ThemeToggleComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrls: ['../login/login.component.css', '../onboarding.css'],
   template: `
 <div class="login-page">
   <header>
     <a href="https://www.prolithica.com" aria-label="Prolithica company website"><img src="assets/brand/prolithica-lockup.svg" alt="PROLITHICA"></a>
-    <span>Company workspace</span>
+    <span class="header-tools"><span>Company workspace</span><app-theme-toggle /></span>
   </header>
   <main>
     <section class="login-story">

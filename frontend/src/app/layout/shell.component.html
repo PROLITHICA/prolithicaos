@@ -72,6 +72,7 @@
         <span class="presence" role="status" [class.is-active]="presence.label() === 'Active · Online'">
           <span class="presence-dot" aria-hidden="true"></span>{{ presence.label() }}
         </span>
+        <app-theme-toggle />
         <a class="notif" routerLink="/notifications" [attr.aria-label]="'Notifications, ' + notifCount() + ' unread'" title="Notifications">
           <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9" /><path d="M10 21h4" />

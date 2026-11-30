@@ -8,6 +8,18 @@
       location.replace('/prolithicaos' + location.pathname.slice('/PROLITHICAOS'.length) + location.search + location.hash);
     }
   </script>
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f8f9f5" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f1512" media="(prefers-color-scheme: dark)">
+  <script>
+    /* Apply the saved or device theme before the app boots, so there is no flash. */
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('pl.theme'); } catch (e) {}
+      if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.dataset.theme = t;
+    })();
+  </script>
   <base href="/">
   <script src="deployment-config.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
