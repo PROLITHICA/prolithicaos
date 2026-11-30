@@ -236,3 +236,29 @@ class Report(BaseModel):
         if self.size_bytes >= 1_000_000:
             return f"{self.size_bytes / 1_000_000:.1f} MB"
         return f"{max(1, self.size_bytes // 1000)} KB"
+
+
+class CalendarConnection(BaseModel):
+    """One person's link to their own calendar app, in both directions.
+
+    Import: the secret iCal address of their Google (or Outlook/iCloud) calendar.
+    It is fetched when they open their day and cached for a few minutes; events
+    show beside the schedule the secretariat keeps, read-only.
+
+    Export: a private feed of that schedule, at an address only its token opens,
+    which a calendar app subscribes to.
+    """
+
+    user = models.OneToOneField(
+        settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="calendar"
+    )
+    import_url = models.TextField(blank=True)
+    feed_token = models.CharField(max_length=64, unique=True, null=True, blank=True)
+    cached_events = models.JSONField(default=list, blank=True)
+    cached_from = models.DateField(null=True, blank=True)
+    cached_to = models.DateField(null=True, blank=True)
+    fetched_at = models.DateTimeField(null=True, blank=True)
+    last_error = models.CharField(max_length=200, blank=True)
+
+    def __str__(self):
+        return f"Calendar for {self.user}"

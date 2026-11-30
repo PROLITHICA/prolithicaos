@@ -181,6 +181,64 @@
       }
     }
 
+    <!-- ── Calendar ────────────────────────────────────────────────── -->
+    @if (tab() === 'calendar') {
+      @if (calendarLoading()) {
+        <div class="skel-stack">
+          <app-skeleton width="100%" height="56px" />
+          <app-skeleton width="100%" height="56px" />
+        </div>
+      } @else {
+      @if (calendar(); as cal) {
+        <section class="cal-block">
+          <h4 style="margin:0 0 4px">Your calendar, in your day</h4>
+          <div class="note">Events from your own calendar appear on My day and the Command Centre beside the diary the office keeps. They are read-only here, and refresh every few minutes.</div>
+          @if (cal.import.connected) {
+            <div class="cal-status">
+              <span class="tag tag-accent">Connected</span>
+              <div>
+                <div class="row-title">{{ cal.import.provider }}</div>
+                <div class="row-meta">Last read {{ syncedLabel(cal.import.last_synced) }} · {{ cal.import.events_cached }} upcoming events</div>
+                @if (cal.import.error) { <div class="row-meta cal-warn">{{ cal.import.error }}</div> }
+              </div>
+              <button type="button" class="btn btn-secondary" [disabled]="calendarBusy()" (click)="disconnectCalendar()">Disconnect</button>
+            </div>
+          }
+          <ol class="cal-steps">
+            <li>Open <a href="https://calendar.google.com/calendar/r/settings" target="_blank" rel="noopener">Google Calendar settings</a> and choose your calendar under <em>Settings for my calendars</em>.</li>
+            <li>Open <em>Integrate calendar</em> and copy <em>Secret address in iCal format</em>. Outlook and iCloud “publish” links work too.</li>
+            <li>Paste it here. Keep it private: anyone with it can read your calendar.</li>
+          </ol>
+          <div class="cal-form">
+            <app-field [label]="cal.import.connected ? 'Replace with another calendar address' : 'Secret calendar address'"
+                       name="calendar_url" surface="var(--pl-color-fafafa)" autocomplete="off"
+                       placeholder="https://calendar.google.com/calendar/ical/…/basic.ics"
+                       [value]="calendarUrl()" (valueChange)="calendarUrl.set($event)" />
+            <button type="button" class="btn btn-primary" [disabled]="calendarBusy()" (click)="connectCalendar()">
+              {{ calendarBusy() ? 'Connecting…' : (cal.import.connected ? 'Replace' : 'Connect calendar') }}
+            </button>
+          </div>
+          @if (calendarError()) { <div class="note cal-warn" role="alert">{{ calendarError() }}</div> }
+        </section>
+
+        <section class="cal-block">
+          <h4 style="margin:0 0 4px">Your Prolithica schedule, in your calendar app</h4>
+          <div class="note">Subscribe once and the diary the office keeps for you shows in Google Calendar, Apple Calendar or Outlook, on your phone too. Calendar apps refresh subscriptions on their own schedule, often every few hours.</div>
+          <div class="cal-actions">
+            <a class="btn btn-primary" [href]="cal.feed.google_url" target="_blank" rel="noopener">Add to Google Calendar</a>
+            <a class="btn btn-secondary" [href]="cal.feed.webcal_url">Open in Apple Calendar / Outlook</a>
+            <button type="button" class="btn btn-secondary" (click)="copyFeed()">{{ feedCopied() ? 'Copied' : 'Copy feed address' }}</button>
+          </div>
+          <div class="row-meta" style="margin-top:12px">This address is private to you. If it is ever shared by mistake,
+            <button type="button" class="linklike" [disabled]="calendarBusy()" (click)="rotateFeed()">create a new one</button>.</div>
+        </section>
+      } @else {
+        <app-empty-state heading="Calendar settings could not be loaded" [note]="calendarError()"
+                         actionLabel="Try again" (action)="retryTab()" />
+      }
+      }
+    }
+
     <!-- ── My permissions ─────────────────────────────────────────── -->
     @if (tab() === 'permissions') {
       <h4 style="margin:0 0 4px">What you can see and do</h4>

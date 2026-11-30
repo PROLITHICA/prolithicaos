@@ -305,3 +305,113 @@ class ReportViewSet(viewsets.ModelViewSet):
             as_attachment=True,
             filename=report.original_name or report.file.name.rsplit("/", 1)[-1],
         )
+
+
+# ── Calendar sync ──────────────────────────────────────────────────────────
+
+from django.http import Http404, HttpResponse  # noqa: E402
+from rest_framework.permissions import AllowAny  # noqa: E402
+from rest_framework.views import APIView as _APIView  # noqa: E402
+
+from . import calendar as cal  # noqa: E402
+from .models import CalendarConnection  # noqa: E402
+
+
+def _feed_url(request, connection):
+    if not connection.feed_token:
+        return ""
+    return request.build_absolute_uri(f"/api/calendar/feed/{connection.feed_token}.ics")
+
+
+def _calendar_payload(request, connection):
+    feed = _feed_url(request, connection)
+    webcal = feed.replace("https://", "webcal://", 1).replace("http://", "webcal://", 1)
+    from urllib.parse import quote
+    return {
+        "import": {
+            "connected": bool(connection.import_url),
+            "provider": cal.provider_label(connection.import_url) if connection.import_url else "",
+            "last_synced": connection.fetched_at.isoformat() if connection.fetched_at else None,
+            "error": connection.last_error,
+            "events_cached": len(connection.cached_events or []),
+        },
+        "feed": {
+            "url": feed,
+            "webcal_url": webcal,
+            "google_url": f"https://calendar.google.com/calendar/render?cid={quote(webcal, safe='')}" if feed else "",
+        },
+    }
+
+
+class CalendarSettingsView(_APIView):
+    """``/api/calendar/`` — your own calendar link, in both directions.
+
+    GET shows the status (never the secret address itself). PUT ``{import_url}``
+    connects a calendar and reads it at once; DELETE disconnects it. POST
+    ``{action: "rotate_feed"}`` replaces the feed address, so old copies stop working.
+    """
+
+    def connection(self, request):
+        connection, _ = CalendarConnection.objects.get_or_create(user=request.user)
+        if not connection.feed_token:
+            connection.feed_token = cal.new_token()
+            connection.save(update_fields=["feed_token", "updated_at"])
+        return connection
+
+    def get(self, request):
+        return Response(_calendar_payload(request, self.connection(request)))
+
+    def put(self, request):
+        connection = self.connection(request)
+        try:
+            url = cal.normalise_url(request.data.get("import_url"))
+        except cal.CalendarError as error:
+            return Response({"import_url": [str(error)]}, status=status.HTTP_400_BAD_REQUEST)
+        connection.import_url = url
+        connection.fetched_at = None
+        connection.save(update_fields=["import_url", "fetched_at", "updated_at"])
+        cal.refresh(connection, timezone.localdate(), force=True)
+        record(request.user, "Connected calendar", detail=cal.provider_label(url))
+        payload = _calendar_payload(request, connection)
+        if connection.last_error and not connection.cached_events:
+            payload["toast"] = f"Saved, but the calendar could not be read yet: {connection.last_error}"
+        else:
+            payload["toast"] = f"{cal.provider_label(url)} connected. Your events now show in your day."
+        return Response(payload)
+
+    def delete(self, request):
+        connection = self.connection(request)
+        connection.import_url = ""
+        connection.cached_events, connection.cached_from, connection.cached_to = [], None, None
+        connection.fetched_at, connection.last_error = None, ""
+        connection.save()
+        record(request.user, "Disconnected calendar")
+        return Response({**_calendar_payload(request, connection),
+                         "toast": "Calendar disconnected. Its events no longer show in your day."})
+
+    def post(self, request):
+        connection = self.connection(request)
+        if request.data.get("action") != "rotate_feed":
+            return Response({"detail": "Unknown action."}, status=status.HTTP_400_BAD_REQUEST)
+        connection.feed_token = cal.new_token()
+        connection.save(update_fields=["feed_token", "updated_at"])
+        record(request.user, "Replaced calendar feed address", event_class="sensitive")
+        return Response({**_calendar_payload(request, connection),
+                         "toast": "New feed address created. Subscribe to it again; the old one has stopped working."})
+
+
+class CalendarFeedView(_APIView):
+    """``/api/calendar/feed/<token>.ics`` — public only to whoever holds the token."""
+
+    permission_classes = [AllowAny]
+    authentication_classes = []
+
+    def get(self, request, token):
+        connection = (CalendarConnection.objects.select_related("user")
+                      .filter(feed_token=token, user__is_active=True).first())
+        if connection is None or not token:
+            raise Http404
+        response = HttpResponse(cal.build_feed(connection.user), content_type="text/calendar; charset=utf-8")
+        response["Content-Disposition"] = 'inline; filename="prolithica.ics"'
+        response["Cache-Control"] = "private, max-age=300"
+        return response

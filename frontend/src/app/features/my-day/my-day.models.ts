@@ -19,6 +19,10 @@ export interface ScheduleEntry {
   state: string;
   done: boolean;
   tag_class: TagClass | string;
+  /** "diary": kept by the secretariat, can be ticked. "calendar": from the person's own calendar app. */
+  source?: 'diary' | 'calendar';
+  /** Calendar events are shown, not edited: they live in Google/Outlook/iCloud. */
+  readonly?: boolean;
 }
 
 export interface ApprovalItem {

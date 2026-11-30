@@ -13,17 +13,24 @@ from apps.accounts.permissions import user_has_level
 def my_day(user, on=None):
     from apps.core.models import ApprovalRequest
 
+    from apps.secretariat.calendar import all_day_sort_key, events_for
+
     day = on or timezone.localdate()
     schedule = _schedule(user, day)
     approvals = ApprovalRequest.objects.filter(assigned_to=user, state="pending")
+    # The person's own calendar (Google etc.), read-only, beside the diary the
+    # secretariat keeps. Progress counts only diary entries, which can be ticked.
+    calendar = events_for(user, day)
+    entries = sorted([{**_item(item), "source": "diary", "readonly": False} for item in schedule]
+                     + calendar, key=all_day_sort_key)
 
     done = sum(1 for item in schedule if item.state == "done")
     return {
         "date": day.isoformat(),
         "date_label": day.strftime("%A %-d %B %Y"),
         "greeting": f"{_part_of_day()}, {user.first_name_only}",
-        "summary": _summary(len(schedule), done, approvals.count()),
-        "schedule": [_item(item) for item in schedule],
+        "summary": _summary(len(schedule), done, approvals.count(), len(calendar)),
+        "schedule": entries,
         "schedule_done": done,
         "schedule_total": len(schedule),
         "approvals": [_approval(request, user) for request in approvals],
@@ -38,12 +45,14 @@ def _part_of_day():
     return "Good afternoon" if hour < 18 else "Good evening"
 
 
-def _summary(total, done, waiting):
-    if not total and not waiting:
+def _summary(total, done, waiting, calendar=0):
+    if not total and not waiting and not calendar:
         return "Nothing is scheduled and nothing is waiting on you."
     parts = []
     if total:
         parts.append(f"{done} of {total} done")
+    if calendar:
+        parts.append(f"{calendar} from your calendar")
     if waiting:
         parts.append(f"{waiting} waiting on you")
     return " · ".join(parts)

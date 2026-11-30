@@ -26,17 +26,27 @@
 
     <!-- ── Today ─────────────────────────────────────────────────────── -->
     <app-section-card heading="Today" [subheading]="day.total() ? 'Tick each one off as you finish it.' : ''">
-      @if (day.total()) {
+      @if (day.schedule().length) {
+        @if (day.total()) {
         <div class="progress">
           <app-progress-bar
             [complete]="day.progressPct() + '%'"
             [single]="true"
             [caption]="allDone() ? day.progressLabel() + ' · the day is clear' : day.progressLabel()" />
         </div>
+        }
 
         <ol class="timeline">
           @for (entry of day.schedule(); track entry.id) {
             <li class="entry" [class.is-done]="entry.done">
+              @if (entry.readonly) {
+                <span class="tick cal-mark" [title]="'From your ' + entry.kind_label + ' (read-only)'">
+                  <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor"
+                       stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3.5" y="5" width="17" height="15" rx="2.5" /><path d="M3.5 10h17M8 3v4M16 3v4" />
+                  </svg>
+                </span>
+              } @else {
               <button
                 type="button"
                 class="tick"
@@ -51,6 +61,7 @@
                   </svg>
                 </span>
               </button>
+              }
 
               <div class="when">
                 <div class="start">{{ entry.start }}</div>

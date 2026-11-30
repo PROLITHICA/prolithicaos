@@ -177,3 +177,7 @@
 .dashboard-clock time { font-size: 22px; font-weight: 500; font-variant-numeric: tabular-nums; letter-spacing: .03em; }
 .dashboard-clock span { font-size: 11px; color: var(--pl-muted); }
 @media (max-width: 560px) { .dashboard-clock { padding: 0 0 8px; } }
+
+/* Events from the person's own calendar: shown, not ticked. */
+.cal-mark { cursor: default; color: var(--pl-color-8a8a8a); }
+.cal-mark:hover, .cal-mark:active { background: transparent; }
