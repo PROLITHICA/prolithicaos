@@ -18,8 +18,28 @@ def run(**env):
 
 
 class BootstrapFromEnvTests(TestCase):
-    def test_does_nothing_without_both_variables(self):
-        with mock.patch.dict("os.environ", {}, clear=True):
+    def test_email_only_creates_an_invited_ceo_and_prints_a_setup_link(self):
+        output = run(PROLITHICA_CEO_EMAIL="ceo@prolithica.com", PROLITHICA_CEO_PASSWORD="")
+        ceo = User.objects.get(email="ceo@prolithica.com")
+        self.assertFalse(ceo.has_usable_password())
+        self.assertTrue(ceo.is_superuser and ceo.role.is_director)
+        self.assertIn("/activate?uid=", output)
+        # The link really sets the password, then the account is active.
+        from urllib.parse import parse_qs, urlparse
+        link = output.split("days): ")[1].split()[0]
+        query = parse_qs(urlparse(link).query)
+        response = self.client.post("/api/auth/setup/", {"uid": query["uid"][0], "token": query["token"][0],
+                                    "password": GOOD, "confirm": GOOD}, content_type="application/json")
+        self.assertEqual(response.status_code, 200)
+        ceo.refresh_from_db()
+        self.assertTrue(ceo.check_password(GOOD))
+        self.assertEqual(ceo.state, "active")
+        # Once a password exists, later deploys leave the account alone.
+        self.assertIn("already has a password", run(PROLITHICA_CEO_EMAIL="ceo@prolithica.com",
+                                                    PROLITHICA_CEO_PASSWORD=""))
+
+    def test_does_nothing_without_an_email(self):
+        with mock.patch.dict("os.environ", {"PROLITHICA_CEO_EMAIL": ""}, clear=False):
             out = StringIO()
             call_command("bootstrap_ceo", "--from-env", stdout=out)
         self.assertIn("nothing to do", out.getvalue())

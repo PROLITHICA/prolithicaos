@@ -326,7 +326,7 @@ export const DESIGN_FORMS: Record<string, FormConfig> = {
     fields: [
       { k: 'org', l: 'Organisation', o: ['AN-PBO', 'Correctional Services', 'National Treasury'] },
       { k: 'name', l: 'Opportunity', p: 'What the client wants solved' },
-      { k: 'value', l: 'Estimated value', p: 'R 4.6m' },
+      { k: 'value', l: 'Estimated value', p: 'KSh 4.6m' },
       { k: 'close', l: 'Expected close', p: '28 Sep 2026' },
       { k: 'source', l: 'Source', o: ['Existing client', 'Referral', 'Tender', 'Inbound'] },
       { k: 'owner', l: 'Owner', o: ['Newton Brian', 'Lerato Sithole', 'Milele Faith'] },
@@ -342,7 +342,7 @@ export const DESIGN_FORMS: Record<string, FormConfig> = {
     ],
     fields: [
       { k: 'opp', l: 'Opportunity', o: ['Analytics module', 'Costing tool', 'LIMS rollout'] },
-      { k: 'price', l: 'Price', p: 'R 4.6m' },
+      { k: 'price', l: 'Price', p: 'KSh 4.6m' },
       { k: 'terms', l: 'Payment terms', o: ['20% then milestones', 'Milestones only', 'Monthly'] },
       { k: 'valid', l: 'Valid until', p: '30 Sep 2026' },
       { k: 'scope', l: 'Scope summary', t: 'area', p: 'Modules, deliverables, exclusions' },
@@ -358,7 +358,7 @@ export const DESIGN_FORMS: Record<string, FormConfig> = {
     ],
     fields: [
       { k: 'prop', l: 'From proposal', o: ['PRP-121 · Analytics', 'PRP-119 · Offender records II'] },
-      { k: 'value', l: 'Value', p: 'R 4.6m' },
+      { k: 'value', l: 'Value', p: 'KSh 4.6m' },
       { k: 'term', l: 'Term', p: '9 months from 1 Oct 2026' },
       { k: 'billing', l: 'Billing', o: ['Milestone', 'Monthly', 'On signature'] },
       { k: 'support', l: 'Support term', o: ['12 months', '24 months', 'None'] },
@@ -405,7 +405,7 @@ export const DESIGN_FORMS: Record<string, FormConfig> = {
       { k: 'name', l: 'What is requested', p: 'e.g. Bilingual export' },
       { k: 'why', l: 'Why', p: 'Reason given by the client' },
       { k: 'effort', l: 'Effort estimate', p: '11 days' },
-      { k: 'price', l: 'Price', p: 'R 0.18m' },
+      { k: 'price', l: 'Price', p: 'KSh 0.18m' },
       { k: 'schedule', l: 'Schedule impact', o: ['None', '+1 week', '+2 weeks', '+1 month'] },
     ],
   },
@@ -431,7 +431,7 @@ export const DESIGN_FORMS: Record<string, FormConfig> = {
       { k: 'project', l: 'Project', o: ['LIMS', 'DCS System', 'Data Portal'] },
       { k: 'name', l: 'Milestone', p: 'e.g. M5 Rollout' },
       { k: 'planned', l: 'Planned date', p: '31 Oct 2026' },
-      { k: 'value', l: 'Value', p: 'R 3.12m' },
+      { k: 'value', l: 'Value', p: 'KSh 3.12m' },
       { k: 'billable', l: 'Billable on acceptance', o: ['Yes', 'No'] },
     ],
   },
@@ -524,14 +524,14 @@ export const FIELD_MAP: Record<string, Record<string, string>> = {
   users: { email: 'email', role: 'role', scope: 'scope' },
 };
 
-/** Keys whose value the design writes as money ("R 4.6m", "R 128 400"). */
+/** Keys whose value the design writes as money ("KSh 4.6m", "KSh 128,400"). */
 export const MONEY_KEYS = new Set(['value', 'price']);
 
-/** "R 4.6m" → 4600000, "R 128 400" → 128400. Left alone if it is not money. */
+/** "KSh 4.6m" → 4600000, "KSh 128,400" → 128400. Left alone if it is not money. */
 export function parseMoney(input: string): number | null {
   const raw = String(input ?? '').trim();
   if (!raw) return null;
-  const match = /^R?\s*([\d\s.,]+)\s*(m|k)?$/i.exec(raw);
+  const match = /^(?:KSh|KES)?\s*([\d\s.,]+)\s*(m|k)?$/i.exec(raw);
   if (!match) return null;
   const digits = match[1].replace(/[\s,]/g, '');
   const amount = Number(digits);

@@ -7,7 +7,7 @@ from decimal import Decimal
 
 from rest_framework import serializers
 
-from apps.core.money import format_money, mask_if_needed
+from apps.core.money import CURRENCY, format_money, mask_if_needed
 from apps.core.serializers import MoneyField
 
 from .models import (
@@ -41,8 +41,8 @@ def percent_text(context, value, financial=True):
 
 
 def note_text(context, note):
-    """Notes such as 'incl. R 0.38m change' carry money and follow the same rule."""
-    if "R " not in note:
+    """Notes such as 'incl. KSh 0.38m change' carry money and follow the same rule."""
+    if CURRENCY + " " not in note:
         return note
     user = getattr(context.get("request"), "user", None)
     return mask_if_needed(user, note, FIN_AREA, FIN_LEVEL)

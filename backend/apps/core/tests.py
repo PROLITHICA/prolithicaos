@@ -13,17 +13,17 @@ from apps.core.money import MASK, format_money
 
 class MoneyTests(TestCase):
     def test_large_amounts_render_in_millions(self):
-        self.assertEqual(format_money(Decimal("15200000")), "R 15.2m")
-        self.assertEqual(format_money(Decimal("2400000")), "R 2.4m")
+        self.assertEqual(format_money(Decimal("15200000")), "KSh 15.2m")
+        self.assertEqual(format_money(Decimal("2400000")), "KSh 2.4m")
 
     def test_written_out_amounts_use_a_space_separator(self):
-        self.assertEqual(format_money(Decimal("128400"), millions=False), "R 128 400")
-        self.assertEqual(format_money(Decimal("640000"), millions=False), "R 640 000")
-        self.assertEqual(format_money(Decimal("42800")), "R 42 800")
+        self.assertEqual(format_money(Decimal("128400"), millions=False), "KSh 128,400")
+        self.assertEqual(format_money(Decimal("640000"), millions=False), "KSh 640,000")
+        self.assertEqual(format_money(Decimal("42800")), "KSh 42,800")
 
     def test_commercial_amounts_below_a_million_stay_in_millions(self):
-        self.assertEqual(format_money(Decimal("520000")), "R 0.52m")
-        self.assertEqual(format_money(Decimal("180000")), "R 0.18m")
+        self.assertEqual(format_money(Decimal("520000")), "KSh 0.52m")
+        self.assertEqual(format_money(Decimal("180000")), "KSh 0.18m")
 
     def test_nothing_renders_as_an_em_dash(self):
         self.assertEqual(format_money(None), "—")
@@ -92,7 +92,7 @@ class CommandCentreTests(TestCase):
         self.assertEqual(response.data["title"], "Command Centre")
         self.assertEqual(len(response.data["attention"]), 4)
         self.assertTrue(response.data["decisions"])
-        self.assertEqual(response.data["ageing"]["total"], "R 6.9m")
+        self.assertEqual(response.data["ageing"]["total"], "KSh 6.9m")
 
     def test_a_researcher_is_refused_the_command_centre(self):
         self.as_user("milele.faith@prolithica.com")
@@ -366,7 +366,7 @@ class MyDayTests(TestCase):
     def test_approvals_are_only_ever_your_own(self):
         self.as_user("franklin.karanja@prolithica.com")
         titles = [row["title"] for row in self.client.get("/api/my-day/").data["approvals"]]
-        self.assertNotIn("Price CR-014 on LIMS at R 0.52m", titles)
+        self.assertNotIn("Price CR-014 on LIMS at KSh 0.52m", titles)
 
 
 class ReportTests(TestCase):

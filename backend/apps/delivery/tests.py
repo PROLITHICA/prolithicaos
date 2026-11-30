@@ -66,7 +66,7 @@ class DeliveryTestCase(TestCase):
             ref="PRJ-041-M4", project=self.lims, code="M4",
             name="Integration and migration", planned_label="31 Aug",
             actual_label="9 days late", late_days=9, value=Decimal("3800000"),
-            value_display="R 3.80m", owner_name="Jude Ang’edu", acceptance="In review",
+            value_display="KSh 3.80m", owner_name="Jude Ang’edu", acceptance="In review",
             acceptance_tag_class="tag-outline", billing="Blocked", tag_class="tag-accent-2",
         )
         self.task = Task.objects.create(
@@ -101,15 +101,15 @@ class DeliveryTestCase(TestCase):
         self.sign_in(self.edwin)
         response = self.client.get(f"/api/projects/{self.lims.id}/")
         figures = {f["label"]: f["value"] for f in response.data["figures"]}
-        self.assertEqual(figures["Contract value"], "R 15.2m")
+        self.assertEqual(figures["Contract value"], "KSh 15.2m")
         self.assertEqual(figures["Gross margin"], "21%")
 
     def test_money_is_masked_without_financial_permission(self):
         self.sign_in(self.grace)
         response = self.client.get(f"/api/projects/{self.lims.id}/")
         figures = {f["label"]: f["value"] for f in response.data["figures"]}
-        self.assertEqual(figures["Contract value"], "R ••••")
-        self.assertEqual(figures["Gross margin"], "R ••••")
+        self.assertEqual(figures["Contract value"], "KSh ••••")
+        self.assertEqual(figures["Gross margin"], "KSh ••••")
 
     def test_milestone_accept_releases_billing(self):
         self.sign_in(self.jude)
@@ -119,7 +119,7 @@ class DeliveryTestCase(TestCase):
         self.assertEqual(self.milestone.acceptance, "Accepted")
         self.assertEqual(self.milestone.billing, "Ready to bill")
         self.assertIn("acceptance recorded", response.data["toast"])
-        self.assertEqual(response.data["record"]["value"], "R 3.80m")
+        self.assertEqual(response.data["record"]["value"], "KSh 3.80m")
 
     def test_task_toggle_returns_the_design_toast(self):
         self.sign_in(self.edwin)

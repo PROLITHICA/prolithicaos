@@ -63,8 +63,8 @@ class PermissionTests(CrmTestCase):
         response = self.client_for(self.director).get("/api/contracts/")
         self.assertEqual(response.status_code, 200)
         values = {row["ref"]: row["value"] for row in response.data["results"]}
-        self.assertEqual(values["CTR-041"], "R 15.2m")
-        self.assertEqual(values["CTR-030"], "R 3.10m")
+        self.assertEqual(values["CTR-041"], "KSh 15.2m")
+        self.assertEqual(values["CTR-030"], "KSh 3.10m")
 
     def test_anonymous_is_refused(self):
         self.assertEqual(APIClient().get("/api/organisations/").status_code, 401)
@@ -82,26 +82,26 @@ class MoneyMaskingTests(CrmTestCase):
         response = self.client_for(self.commercial).get("/api/contracts/")
         self.assertEqual(response.status_code, 200)
         values = {row["ref"]: row["value"] for row in response.data["results"]}
-        self.assertEqual(values["CTR-041"], "R ••••")
+        self.assertEqual(values["CTR-041"], "KSh ••••")
         cells = next(r["cells"] for r in response.data["results"] if r["ref"] == "CTR-041")
-        self.assertEqual(cells[2]["t"], "R ••••")
+        self.assertEqual(cells[2]["t"], "KSh ••••")
 
     def test_organisation_figures_are_masked(self):
         organisation = self.client_for(self.commercial).get("/api/organisations/")
         row = next(r for r in organisation.data["results"] if r["ref"] == "ORG-006")
-        self.assertEqual(row["balance"], "R ••••")
+        self.assertEqual(row["balance"], "KSh ••••")
         detail = self.client_for(self.commercial).get(
             f"/api/organisations/{row['id']}/"
         )
-        self.assertEqual(detail.data["figures"][0]["value"], "R ••••")
+        self.assertEqual(detail.data["figures"][0]["value"], "KSh ••••")
 
     def test_director_sees_the_organisation_figures(self):
         response = self.client_for(self.director).get("/api/organisations/")
         row = next(r for r in response.data["results"] if r["ref"] == "ORG-006")
-        self.assertEqual(row["balance"], "R 5.1m")
+        self.assertEqual(row["balance"], "KSh 5.1m")
         detail = self.client_for(self.director).get(f"/api/organisations/{row['id']}/")
-        self.assertEqual(detail.data["figures"][0]["value"], "R 26.4m")
-        self.assertEqual(detail.data["figures"][1]["note"], "R 2.1m overdue")
+        self.assertEqual(detail.data["figures"][0]["value"], "KSh 26.4m")
+        self.assertEqual(detail.data["figures"][1]["note"], "KSh 2.1m overdue")
 
 
 class RegisterViewTests(CrmTestCase):
@@ -123,7 +123,7 @@ class RegisterViewTests(CrmTestCase):
         row = next(r for r in response.data["results"] if r["ref"] == "OPP-114")
         self.assertEqual(
             [c["t"] for c in row["cells"]],
-            ["LIMS · member offices", "AN-PBO", "Won", "Newton Brian", "R 14.8m", "100%",
+            ["LIMS · member offices", "AN-PBO", "Won", "Newton Brian", "KSh 14.8m", "100%",
              "Became CTR-041"],
         )
         self.assertEqual(row["cells"][2]["tag"], "tag-accent-2")
@@ -134,7 +134,7 @@ class RegisterViewTests(CrmTestCase):
         self.assertEqual(
             [c["t"] for c in row["cells"]],
             ["CR-014 · Committee analytics", "LIMS", "AN-PBO secretariat", "34 days",
-             "R 0.52m", "+2 weeks", "Approved, unpriced"],
+             "KSh 0.52m", "+2 weeks", "Approved, unpriced"],
         )
 
     def test_forms_are_served(self):
@@ -153,12 +153,12 @@ class ActionTests(CrmTestCase):
         self.assertEqual(response.status_code, 200)
         self.assertEqual(
             response.data["toast"],
-            "CR-014 priced at R 0.52m. Contract CTR-041 amended, milestone 4 billing "
+            "CR-014 priced at KSh 0.52m. Contract CTR-041 amended, milestone 4 billing "
             "updated, LIMS margin forecast lifted to 26%.",
         )
         self.assertTrue(response.data["record"]["priced"])
         priced_step = next(s for s in response.data["record"]["flow"] if s["name"] == "Priced")
-        self.assertEqual(priced_step["meta"], "Done · R 0.52m")
+        self.assertEqual(priced_step["meta"], "Done · KSh 0.52m")
 
     def test_rejection_needs_a_reason(self):
         change = ChangeRequest.objects.get(ref="CR-021")
@@ -182,7 +182,7 @@ class ActionTests(CrmTestCase):
         self.assertEqual(response.status_code, 200)
         contract.refresh_from_db()
         self.assertEqual(int(contract.amendment_value), 460000)
-        self.assertEqual(contract.value_text, "R 12.86m")
+        self.assertEqual(contract.value_text, "KSh 12.86m")
 
     def test_advancing_an_opportunity(self):
         response = self.client_for(self.director).get("/api/opportunities/")
@@ -220,7 +220,7 @@ class LifecycleTests(CrmTestCase):
                                   "History", "Lifetime value"])
         values = {f["label"]: f["value"] for f in first["fields"]}
         self.assertEqual(values["Contacts"], "6 · primary Dr M. Owusu, Secretariat")
-        self.assertEqual(values["Lifetime value"], "R 26.4m")
+        self.assertEqual(values["Lifetime value"], "KSh 26.4m")
         self.assertEqual(stages[1]["inherits"][0],
                          {"text": "Client, contacts and sector", "from": "ORG-006"})
         self.assertEqual(
@@ -231,6 +231,6 @@ class LifecycleTests(CrmTestCase):
     def test_lifecycle_money_is_masked(self):
         response = self.client_for(self.commercial).get("/api/lifecycle/ORG-006/")
         values = {f["label"]: f["value"] for f in response.data["stages"][0]["fields"]}
-        self.assertEqual(values["Lifetime value"], "R ••••")
+        self.assertEqual(values["Lifetime value"], "KSh ••••")
         project = {f["label"]: f["value"] for f in response.data["stages"][4]["fields"]}
-        self.assertEqual(project["Budget"], "R ••••")
+        self.assertEqual(project["Budget"], "KSh ••••")

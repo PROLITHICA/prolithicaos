@@ -75,7 +75,7 @@ LESSONS = [
     {
         "text": "Client-side data extracts slip. Price standby capacity or hold the team "
                 "elsewhere until the first clean extract lands.",
-        "meta": "From DCS System · cost R 640k before it was recorded",
+        "meta": "From DCS System · cost KSh 640k before it was recorded",
         "source_project": "DCS System",
         "project_ref": "PRJ-038",
     },
@@ -122,7 +122,7 @@ ARTICLES = [
      "PBO System · 14 offices", "Edwin Ndiritu", "Sep 2024", "pattern,tenancy"),
     ("lesson-price-standby-capacity", "lesson",
      "Price standby capacity on client-side dependencies",
-     "DCS · cost R 640k", "Lerato Sithole", "Aug 2026", "lesson,delivery"),
+     "DCS · cost KSh 640k", "Lerato Sithole", "Aug 2026", "lesson,delivery"),
     ("lesson-price-change-requests", "lesson",
      "Price approved change requests the same week",
      "LIMS · 5 points of margin", "Franklin Karanja", "Aug 2026", "lesson,finance"),

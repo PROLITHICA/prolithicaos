@@ -87,8 +87,8 @@ class Command(BaseCommand):
 
         email = os.environ.get("PROLITHICA_CEO_EMAIL", "").strip().lower()
         password = os.environ.get("PROLITHICA_CEO_PASSWORD", "")
-        if not email or not password:
-            self.stdout.write("bootstrap_ceo: PROLITHICA_CEO_EMAIL/PASSWORD not set; nothing to do.")
+        if not email:
+            self.stdout.write("bootstrap_ceo: PROLITHICA_CEO_EMAIL not set; nothing to do.")
             return
         try:
             validate_email(email)
@@ -96,6 +96,8 @@ class Command(BaseCommand):
             self.stderr.write("bootstrap_ceo: PROLITHICA_CEO_EMAIL is not a valid email; no account changed.")
             return
         user = User.objects.filter(email__iexact=email).first()
+        if not password:
+            return self.setup_link(email, user)
         try:
             validate_password(password, user or User(email=email, display_name="Company CEO"))
         except ValidationError as exc:
@@ -127,3 +129,35 @@ class Command(BaseCommand):
         self.stdout.write(self.style.SUCCESS(
             f"bootstrap_ceo: reset the password and CEO access for {email}. "
             "Remove PROLITHICA_CEO_PASSWORD from the host once you have signed in."))
+
+    def setup_link(self, email, user):
+        """Email only: make sure the CEO exists and, until they have chosen a
+        password, print a one-time link (valid 7 days) to choose it. Nobody else
+        ever sets or sees the CEO's password."""
+        from apps.accounts.onboarding import setup_link
+        from apps.core.audit import record
+
+        ensure_structure()
+        if user is not None and user.has_usable_password():
+            self.stdout.write(f"bootstrap_ceo: {email} already has a password; nothing to do. "
+                              "A CEO can issue a reset link from Users and permissions.")
+            return
+        department = Department.objects.get(slug="ceo")
+        role = Role.objects.filter(is_director=True).order_by("order").first() or Role.objects.get(slug="director")
+        if user is None:
+            user = User.objects.create_superuser(
+                email=email, password=None, display_name="Chief Executive Officer",
+                job_title="Chief Executive Officer", department=department, role=role,
+                state="invited",
+            )
+            record(None, "CEO account created from deployment settings", record_ref=email,
+                   event_class="sensitive")
+        else:
+            user.is_active, user.is_superuser, user.is_staff = True, True, True
+            user.role = user.role if (user.role and user.role.is_director) else role
+            user.department = user.department or department
+            user.state = "invited"
+            user.save()
+        self.stdout.write(self.style.SUCCESS(
+            f"bootstrap_ceo: CEO account {email} is ready. Choose its password here "
+            f"(one use, expires in 7 days): {setup_link(user)}"))

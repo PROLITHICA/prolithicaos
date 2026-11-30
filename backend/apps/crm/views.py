@@ -116,7 +116,7 @@ class OrganisationViewSet(RecordViewSet):
         "subtitle": "Every relationship Prolithica has, with its whole history attached.",
         "stats": [
             {"label": "Organisations", "value": "11", "note": "4 active clients"},
-            {"label": "Lifetime value", "value": "R 96.4m", "note": "billed since 2022"},
+            {"label": "Lifetime value", "value": "KSh 96.4m", "note": "billed since 2022"},
             {"label": "Active support", "value": "3", "note": "renewals in 90 days: 2"},
         ],
         "cols": [
@@ -160,7 +160,7 @@ class OpportunityViewSet(RecordViewSet):
         "title": "Opportunities",
         "subtitle": "Weighted pipeline by stage. A lost opportunity always carries a reason.",
         "stats": [
-            {"label": "Weighted pipeline", "value": "R 31.4m", "note": "7 open"},
+            {"label": "Weighted pipeline", "value": "KSh 31.4m", "note": "7 open"},
             {"label": "Win rate, 12 months", "value": "58%", "note": "11 of 19 decided"},
             {"label": "Average cycle", "value": "74 days", "note": "discovery to contract"},
         ],
@@ -225,8 +225,8 @@ class ProposalViewSet(RecordViewSet):
         "title": "Proposals",
         "subtitle": "Versioned, so a negotiation can always be read back.",
         "stats": [
-            {"label": "Out with clients", "value": "2", "note": "R 15.8m"},
-            {"label": "Accepted this year", "value": "4", "note": "R 29.6m"},
+            {"label": "Out with clients", "value": "2", "note": "KSh 15.8m"},
+            {"label": "Accepted this year", "value": "4", "note": "KSh 29.6m"},
             {"label": "Average versions", "value": "2.4", "note": "per accepted proposal"},
         ],
         "cols": [
@@ -282,8 +282,8 @@ class ContractViewSet(RecordViewSet):
         "title": "Contracts",
         "subtitle": "The commercial source of truth for every engagement.",
         "stats": [
-            {"label": "Contracted value", "value": "R 48.9m", "note": "5 active contracts"},
-            {"label": "Renewing in 90 days", "value": "2", "note": "R 1.9m of support"},
+            {"label": "Contracted value", "value": "KSh 48.9m", "note": "5 active contracts"},
+            {"label": "Renewing in 90 days", "value": "2", "note": "KSh 1.9m of support"},
             {"label": "Open amendments", "value": "1", "note": "CR-014 awaiting signature"},
         ],
         "cols": [
@@ -354,8 +354,8 @@ class ChangeRequestViewSet(RecordViewSet):
         "subtitle": "Scope only moves through here: assessed, priced, approved, then "
                     "written back to the contract.",
         "stats": [
-            {"label": "Open requests", "value": "3", "note": "R 1.16m assessed"},
-            {"label": "Approved, unbilled", "value": "1", "note": "R 0.52m · LIMS"},
+            {"label": "Open requests", "value": "3", "note": "KSh 1.16m assessed"},
+            {"label": "Approved, unbilled", "value": "1", "note": "KSh 0.52m · LIMS"},
             {"label": "Rejected this year", "value": "2", "note": "reasons recorded"},
         ],
         "cols": [

@@ -29,3 +29,16 @@ full CEO access. The deploy log says which happened; the password is never print
 
 **Afterwards, delete `PROLITHICA_CEO_PASSWORD`** from Render. While it is set, every
 deploy resets the CEO password to it.
+
+## Database (Supabase)
+
+The API uses a Supabase Postgres database (Render's free databases expire after
+30 days). In Supabase, open **Connect**, choose **Session pooler**, and copy the
+URI. Render has no IPv6, so do not use the direct connection, and Django should not
+use the transaction pooler. Set it on Render as `DATABASE_URL`, adding
+`?sslmode=require`:
+
+    postgresql://postgres.<project-ref>:<password>@aws-0-<region>.pooler.supabase.com:5432/postgres?sslmode=require
+
+URL-encode special characters in the password (`@` → `%40`, `#` → `%23`, `/` → `%2F`,
+`:` → `%3A`). Deploying runs `migrate`, which creates every table.

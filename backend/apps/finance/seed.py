@@ -133,7 +133,7 @@ BILLABLE = [
         "milestone_ref": "M3", "project_label": "DCS System",
         "client_label": "Correctional Services", "contract_ref": "CTR-038",
         "planned_invoice_ref": "INV-2091", "billed_label": "INV-2091 raised",
-        "success_toast": "INV-2091 raised for R 2.40m against DCS milestone 3. "
+        "success_toast": "INV-2091 raised for KSh 2.40m against DCS milestone 3. "
                          "Client balance, project position and receivables updated.",
         "order": 1,
     },
@@ -146,7 +146,7 @@ BILLABLE = [
         "client_label": "AN-PBO", "contract_ref": "CTR-022",
         "scheduled_for": date(2026, 9, 1), "scheduled_label": "1 Sep 2026",
         "planned_invoice_ref": "INV-2092", "billed_label": "INV-2092 scheduled",
-        "success_toast": "INV-2092 scheduled for 1 September, R 0.86m, against the "
+        "success_toast": "INV-2092 scheduled for 1 September, KSh 0.86m, against the "
                          "PBO System support renewal.",
         "order": 2,
     },
@@ -170,7 +170,7 @@ EXPENSES = [
         "owner_label": "Milele Faith", "owner_email": "milele.faith@prolithica.com",
         "project_label": "LIMS", "detail": "3 receipts", "receipts": 3,
         "value": Decimal("42800"), "order": 1,
-        "approval_toast": "R 42 800 approved and posted to the LIMS actual cost. "
+        "approval_toast": "KSh 42,800 approved and posted to the LIMS actual cost. "
                           "Project margin recalculated.",
     },
     {
@@ -180,7 +180,7 @@ EXPENSES = [
         "project_label": "LIMS", "detail": "18% above assumption A-04", "receipts": 1,
         "value": Decimal("128400"), "order": 2,
         "variance_note": "18% above assumption A-04",
-        "approval_toast": "R 128 400 approved. Variance against assumption A-04 "
+        "approval_toast": "KSh 128,400 approved. Variance against assumption A-04 "
                           "flagged on the LIMS margin view.",
     },
     {
@@ -190,7 +190,7 @@ EXPENSES = [
         "project_label": "DCS System", "detail": "client-caused delay", "receipts": 0,
         "value": Decimal("640000"), "order": 3, "recoverable": True,
         "recoverable_note": "Recoverable under the DCS delay clause",
-        "approval_toast": "R 640 000 approved and marked recoverable under the DCS "
+        "approval_toast": "KSh 640,000 approved and marked recoverable under the DCS "
                           "delay clause. Change request drafted.",
     },
 ]

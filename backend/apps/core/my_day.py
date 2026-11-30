@@ -79,8 +79,8 @@ def _approval(request, user):
 
     amount = ""
     if request.amount is not None:
-        # Commercial figures stay in millions (R 0.52m); an expense is an
-        # operating amount and is written out in full (R 128 400).
+        # Commercial figures stay in millions (KSh 0.52m); an expense is an
+        # operating amount and is written out in full (KSh 128,400).
         millions = request.kind != "expense"
         amount = mask_if_needed(user, format_money(request.amount, millions=millions))
     return {

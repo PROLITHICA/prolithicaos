@@ -37,7 +37,7 @@ def month_label(value):
 class MoneyTextMixin:
     """Amount → display string, honouring a stored override.
 
-    The design prints a few figures with a trailing zero ("R 3.10m") that plain
+    The design prints a few figures with a trailing zero ("KSh 3.10m") that plain
     formatting would drop, so records may carry a display override.
     """
 

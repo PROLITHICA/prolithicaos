@@ -32,21 +32,21 @@ ORGANISATIONS = [
         "owner_email": NEWTON, "owner_name": "Newton Brian", "client_since": "March 2024",
         "relationship": "Strategic", "tag_class": "tag-accent",
         "lifetime_value": 26400000, "lifetime_note": "since March 2024",
-        "open_balance": 5100000, "open_balance_note": "R 2.1m overdue",
+        "open_balance": 5100000, "open_balance_note": "KSh 2.1m overdue",
         "overdue_value": 2100000,
         "projects_count": 3, "projects_note": "1 delivered, 2 in delivery",
-        "open_opportunities": 2, "opportunities_note": "R 4.6m weighted",
+        "open_opportunities": 2, "opportunities_note": "KSh 4.6m weighted",
         "support_active": True,
         "notes": "Created in March 2024 after an introduction at the regional budget "
                  "transparency forum.",
         "related_groups": [{
-            "heading": "Invoices and payments", "meta": "R 5.1m open",
+            "heading": "Invoices and payments", "meta": "KSh 5.1m open",
             "rows": [
-                {"name": "INV-2071", "meta": "PBO System · issued 4 Jul", "value": "R 2.10m",
+                {"name": "INV-2071", "meta": "PBO System · issued 4 Jul", "value": "KSh 2.10m",
                  "state": "Overdue 14d", "tagClass": "tag-accent-2"},
-                {"name": "INV-2090", "meta": "Data Portal · issued 10 Aug", "value": "R 0.94m",
+                {"name": "INV-2090", "meta": "Data Portal · issued 10 Aug", "value": "KSh 0.94m",
                  "state": "Sent", "tagClass": "tag-outline"},
-                {"name": "INV-2088", "meta": "LIMS M3 · paid 19 Aug", "value": "R 2.96m",
+                {"name": "INV-2088", "meta": "LIMS M3 · paid 19 Aug", "value": "KSh 2.96m",
                  "state": "Paid", "tagClass": "tag-accent"},
             ],
         }],
@@ -62,7 +62,7 @@ ORGANISATIONS = [
         "lifetime_value": 12400000, "lifetime_note": "since January 2026",
         "open_balance": 3300000, "open_balance_note": "none overdue",
         "projects_count": 1, "projects_note": "1 in delivery",
-        "open_opportunities": 1, "opportunities_note": "R 7.8m weighted",
+        "open_opportunities": 1, "opportunities_note": "KSh 7.8m weighted",
     },
     {
         "ref": "ORG-008", "order": 3, "name": "National Treasury",
@@ -70,7 +70,7 @@ ORGANISATIONS = [
         "type_label": "Government", "sector": "Public finance", "location": "Pretoria, South Africa",
         "owner_email": LERATO, "owner_name": "Lerato Sithole",
         "relationship": "Prospect", "tag_class": "tag-neutral",
-        "open_opportunities": 1, "opportunities_note": "R 3.6m weighted",
+        "open_opportunities": 1, "opportunities_note": "KSh 3.6m weighted",
     },
     {
         "ref": "ORG-009", "order": 4, "name": "Parliament of Namibia",
@@ -79,7 +79,7 @@ ORGANISATIONS = [
         "location": "Windhoek, Namibia",
         "owner_email": NEWTON, "owner_name": "Newton Brian",
         "relationship": "Prospect", "tag_class": "tag-neutral",
-        "open_opportunities": 1, "opportunities_note": "R 2.0m weighted",
+        "open_opportunities": 1, "opportunities_note": "KSh 2.0m weighted",
     },
     {
         "ref": "ORG-002", "order": 5, "name": "Ukulima House · Directorate of Committees",
@@ -218,7 +218,7 @@ OPPORTUNITIES = [
         "title": "Legislative information management for member offices", "stage": "Won",
         "tag_class": "tag-accent-2", "owner_email": NEWTON, "owner_name": "Newton Brian",
         "value": 14800000, "estimated_value": 15000000,
-        "estimated_value_display": "R 15.0m", "probability": 100,
+        "estimated_value_display": "KSh 15.0m", "probability": 100,
         "probability_at_close": "80%", "next_action": "Became CTR-041",
         "close_date": date(2026, 4, 14), "source": "Existing client · PBO System",
         "competitors": "One regional integrator, withdrew at scoping",
@@ -280,9 +280,9 @@ DISCOVERY = [
      "trail; C-03 bilingual output.",
      "C-02 became REQ-014 · C-03 became CR-018"),
     ("Budget and outcomes",
-     "R 14–16m envelope, funded by a partner grant. Success is measured by version disputes "
+     "KSh 14–16m envelope, funded by a partner grant. Success is measured by version disputes "
      "falling to zero within two sittings.",
-     "Priced at R 14.8m in PRP-114 v3"),
+     "Priced at KSh 14.8m in PRP-114 v3"),
 ]
 
 PROPOSALS = [
@@ -376,13 +376,13 @@ CONTRACTS = [
     {
         "ref": "CTR-041", "order": 1, "org": "ORG-006", "proposal": "PRP-114", "name": "LIMS",
         "title": "LIMS implementation agreement", "value": 15180000,
-        "value_display": "R 15.2m", "base_value": 14800000, "amendment_value": 380000,
+        "value_display": "KSh 15.2m", "base_value": 14800000, "amendment_value": 380000,
         "term_label": "12 months from 2 May 2026", "term_months": 12,
         "start_date": date(2026, 5, 2), "signed_date": date(2026, 5, 2),
         "renewal_date": date(2027, 5, 2), "billing_label": "5 milestones",
         "state": "Active", "tag_class": "tag-accent",
         "parties": "Prolithica Technologies and AN-PBO Secretariat",
-        "value_term": "R 14.8m + R 0.38m approved amendment",
+        "value_term": "KSh 14.8m + KSh 0.38m approved amendment",
         "deliverables": "12 across 5 modules, listed in schedule A",
         "payment_terms": "20% on signature, then milestone billing, 30 days",
         "support_terms": "12 months post-acceptance, then renewable annually",
@@ -391,25 +391,25 @@ CONTRACTS = [
         "subtitle_note": "AN-PBO · {value} including one approved amendment · "
                          "renews 2 May 2027",
         "payment_schedule": [
-            {"name": "P1 · Signature", "trigger": "Contract signed", "amount": "R 2.96m",
+            {"name": "P1 · Signature", "trigger": "Contract signed", "amount": "KSh 2.96m",
              "due": "2 May 2026", "state": "Paid", "tagClass": "tag-accent"},
             {"name": "P2 · Milestone 2", "trigger": "Core records accepted",
-             "amount": "R 3.04m", "due": "15 Jul 2026", "state": "Paid",
+             "amount": "KSh 3.04m", "due": "15 Jul 2026", "state": "Paid",
              "tagClass": "tag-accent"},
             {"name": "P3 · Milestone 3", "trigger": "Workflow engine accepted",
-             "amount": "R 2.96m", "due": "24 Aug 2026", "state": "Paid",
+             "amount": "KSh 2.96m", "due": "24 Aug 2026", "state": "Paid",
              "tagClass": "tag-accent"},
             {"name": "P4 · Milestone 4", "trigger": "Integration accepted",
-             "amount": "R 3.80m", "due": "30 Sep 2026", "state": "Blocked",
+             "amount": "KSh 3.80m", "due": "30 Sep 2026", "state": "Blocked",
              "tagClass": "tag-accent-2"},
-            {"name": "P5 · Handover", "trigger": "Rollout signed off", "amount": "R 3.12m",
+            {"name": "P5 · Handover", "trigger": "Rollout signed off", "amount": "KSh 3.12m",
              "due": "30 Nov 2026", "state": "Scheduled", "tagClass": "tag-outline"},
         ],
         "org_meta": "Active · renews 2 May 2027", "org_state": "In delivery",
         "org_tag_class": "tag-accent-2", "org_order": 1,
         "amendments": [
             {"kind": "amendment", "name": "CR-014 · Committee analytics",
-             "meta": "Approved 30 Jul · R 0.38m assessed, R 0.52m repriced",
+             "meta": "Approved 30 Jul · KSh 0.38m assessed, KSh 0.52m repriced",
              "state": "Awaiting signature", "tag_class": "tag-accent-2", "value": 520000,
              "approved_date": date(2026, 7, 30), "change_ref": "CR-014", "order": 1},
             {"kind": "obligation", "name": "Obligation · Quarterly steering report",
@@ -432,7 +432,7 @@ CONTRACTS = [
         "renewal_date": date(2027, 8, 1), "billing_label": "6 milestones",
         "state": "Active", "tag_class": "tag-accent",
         "parties": "Prolithica Technologies and the Directorate of Correctional Services",
-        "value_term": "R 12.4m", "deliverables": "16 across 6 modules, listed in schedule A",
+        "value_term": "KSh 12.4m", "deliverables": "16 across 6 modules, listed in schedule A",
         "payment_terms": "Milestone billing, 30 days",
         "support_terms": "12 months post-acceptance", "liability": "Capped at contract value",
         "governing_law": "Republic of South Africa",
@@ -445,7 +445,7 @@ CONTRACTS = [
         "start_date": date(2025, 9, 1), "renewal_date": date(2026, 9, 1),
         "renewal_tag_class": "tag-accent-2", "billing_label": "Annual",
         "state": "Renewing", "tag_class": "tag-outline",
-        "parties": "Prolithica Technologies and AN-PBO Secretariat", "value_term": "R 0.86m",
+        "parties": "Prolithica Technologies and AN-PBO Secretariat", "value_term": "KSh 0.86m",
         "deliverables": "Support, hosting and two enhancement days a month",
         "payment_terms": "Annual, in advance", "support_terms": "Rolling 12 months",
         "liability": "Capped at annual fee", "governing_law": "Republic of Kenya",
@@ -456,12 +456,12 @@ CONTRACTS = [
     {
         "ref": "CTR-030", "order": 4, "org": "ORG-006", "proposal": None, "name": "Data Portal",
         "title": "AN-PBO data portal agreement", "value": 3100000,
-        "value_display": "R 3.10m", "base_value": 3100000,
+        "value_display": "KSh 3.10m", "base_value": 3100000,
         "term_label": "9 months from 1 Jul 2026", "term_months": 9,
         "start_date": date(2026, 7, 1), "signed_date": date(2026, 7, 1),
         "renewal_date": date(2027, 4, 1), "billing_label": "3 milestones",
         "state": "Active", "tag_class": "tag-accent",
-        "parties": "Prolithica Technologies and AN-PBO Secretariat", "value_term": "R 3.10m",
+        "parties": "Prolithica Technologies and AN-PBO Secretariat", "value_term": "KSh 3.10m",
         "deliverables": "7 across 3 modules, listed in schedule A",
         "payment_terms": "Milestone billing, 30 days",
         "support_terms": "12 months post-acceptance", "liability": "Capped at contract value",
@@ -490,13 +490,13 @@ CHANGES = [
         "technical_impact": "New reporting endpoint, aggregation job and one screen. Touches "
                             "REQ-021 and the workflow engine already delivered.",
         "additional_effort": "34 person-days · 1 engineer, 1 designer, 4 days of analysis",
-        "price_field_unpriced": "R 0.38m assessed at approval · R 0.52m recommended after "
+        "price_field_unpriced": "KSh 0.38m assessed at approval · KSh 0.52m recommended after "
                                 "re-costing",
-        "price_field_priced": "R 0.52m, added to milestone 4 billing",
+        "price_field_priced": "KSh 0.52m, added to milestone 4 billing",
         "schedule_field": "Milestone 4 moves two weeks; milestone 5 unaffected",
         "margin_effect_unpriced": "5.1 points of margin currently unrecovered",
         "margin_effect_priced": "Recovers 5.1 points of LIMS margin",
-        "price_toast": "CR-014 priced at R 0.52m. Contract CTR-041 amended, milestone 4 "
+        "price_toast": "CR-014 priced at KSh 0.52m. Contract CTR-041 amended, milestone 4 "
                        "billing updated, LIMS margin forecast lifted to 26%.",
         "flow": [
             {"name": "Requested", "meta": "22 Jul · secretariat"},
@@ -529,8 +529,8 @@ CHANGES = [
         "technical_impact": "Export pipeline gains a language parameter; no change to the "
                             "record model.",
         "additional_effort": "11 person-days · 1 engineer",
-        "price_field_unpriced": "R 0.18m assessed",
-        "price_field_priced": "R 0.18m, added to milestone 5 billing",
+        "price_field_unpriced": "KSh 0.18m assessed",
+        "price_field_priced": "KSh 0.18m, added to milestone 5 billing",
         "schedule_field": "None · absorbed inside milestone 5",
         "margin_effect_unpriced": "0.9 points of margin currently unrecovered",
         "margin_effect_priced": "Recovers 0.9 points of LIMS margin",
@@ -562,8 +562,8 @@ CHANGES = [
         "technical_impact": "New adjudication queue, audit trail on every decision, and a "
                             "re-import path.",
         "additional_effort": "26 person-days · 2 engineers, 3 days of analysis",
-        "price_field_unpriced": "R 0.46m assessed, pricing under review",
-        "price_field_priced": "R 0.46m, added to milestone 4 billing",
+        "price_field_unpriced": "KSh 0.46m assessed, pricing under review",
+        "price_field_priced": "KSh 0.46m, added to milestone 4 billing",
         "schedule_field": "Core build extends by three weeks",
         "margin_effect_unpriced": "2.4 points of margin currently unrecovered",
         "margin_effect_priced": "Recovers 2.4 points of DCS System margin",
@@ -623,7 +623,7 @@ LIFECYCLE = [
                    ["Relationship owner", "Newton Brian"],
                    ["Contacts", "6 · primary Dr M. Owusu, Secretariat"],
                    ["History", "2 projects delivered · 1 in delivery · support active"],
-                   ["Lifetime value", "R 26.4m"]],
+                   ["Lifetime value", "KSh 26.4m"]],
         "money_labels": ["Lifetime value"],
         "inherits": [],
         "activity": [["Mar 2024", "Organisation created"],
@@ -637,7 +637,7 @@ LIFECYCLE = [
         "body": "Discovery ran five weeks. Nineteen structured requirements were captured from "
                 "the client’s existing workflow, and every one is still traceable in the "
                 "project today.",
-        "fields": [["Estimated value", "R 15.0m"], ["Probability at close", "80%"],
+        "fields": [["Estimated value", "KSh 15.0m"], ["Probability at close", "80%"],
                    ["Source", "Existing client · PBO System"], ["Owner", "Newton Brian"],
                    ["Discovery findings", "19 requirements · 4 constraints · 3 integrations"],
                    ["Outcome", "Won, 14 April 2026"]],
@@ -657,7 +657,7 @@ LIFECYCLE = [
                 "at the client’s request. Version three reinstated it as a phase two option. "
                 "All three remain readable.",
         "fields": [["Version", "3 of 3 · accepted 11 April 2026"],
-                   ["Scope", "5 modules · 12 deliverables"], ["Price", "R 14.8m"],
+                   ["Scope", "5 modules · 12 deliverables"], ["Price", "KSh 14.8m"],
                    ["Payment terms", "20% on signature, then milestone billing"],
                    ["Assumptions", "7 recorded · 3 exclusions"],
                    ["Prepared by", "Newton Brian, Milele Faith"]],
@@ -673,7 +673,7 @@ LIFECYCLE = [
         "body": "Signed against proposal version three without re-entering a single commercial "
                 "term. One approved change request has since amended the value and the "
                 "schedule.",
-        "fields": [["Value", "R 14.8m + R 0.38m approved change"],
+        "fields": [["Value", "KSh 14.8m + KSh 0.38m approved change"],
                    ["Term", "12 months from 2 May 2026"],
                    ["Payment schedule", "5 milestone payments"],
                    ["Support", "12 months post-acceptance, renewing"],
@@ -696,7 +696,7 @@ LIFECYCLE = [
         "fields": [["Manager", "Jude Ang’edu"],
                    ["Team", "6 · 3 engineers, 1 designer, 1 analyst, 1 PM"],
                    ["Completion", "62% · phase 3 of 5"],
-                   ["Budget", "R 9.6m planned · R 7.8m spent"],
+                   ["Budget", "KSh 9.6m planned · KSh 7.8m spent"],
                    ["Margin", "21% actual against 34% planned"],
                    ["Requirements", "19 · 12 accepted, 5 in test, 2 open"]],
         "money_labels": ["Budget", "Margin"],
@@ -713,12 +713,12 @@ LIFECYCLE = [
         "body": "Milestone three was accepted on 24 July. Finance did not need to be told; the "
                 "accepted milestone made itself billable, and the payment reconciled back to "
                 "project, client and dashboard.",
-        "fields": [["Amount", "R 2.96m"],
+        "fields": [["Amount", "KSh 2.96m"],
                    ["Origin", "Milestone 3 · accepted 24 July 2026"],
                    ["Issued", "25 July 2026 · 30 day terms"],
                    ["Paid", "19 August 2026 · full"],
                    ["Reconciled to", "Client balance · project margin · receivables"],
-                   ["Remaining schedule", "2 milestones · R 5.6m"]],
+                   ["Remaining schedule", "2 milestones · KSh 5.6m"]],
         "money_labels": ["Amount", "Remaining schedule"],
         "inherits": [{"text": "Client, contract and payment terms", "from": "CTR-041"},
                      {"text": "Milestone value and acceptance", "from": "PRJ-041"}],
